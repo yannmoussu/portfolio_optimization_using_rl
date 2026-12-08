@@ -3,6 +3,7 @@ from pathlib import Path
 
 from portfolio_rl.data import download_prices
 from portfolio_rl.experiments import run_experiments
+from portfolio_rl.multiasset import PortfolioCosts, run_passive_comparison
 
 
 def positive_integer(value):
@@ -20,6 +21,19 @@ def main(argv=None):
     download.add_argument("--start", default="2010-01-01")
     download.add_argument("--end", default="2026-01-01")
     download.add_argument("--output", type=Path, default=Path("data/spy_adjusted.csv"))
+    passive = commands.add_parser(
+        "passive", help="Compare a fixed multi-asset portfolio to buy-and-hold"
+    )
+    passive.add_argument("--asset", action="append", required=True, metavar="TICKER=CSV")
+    passive.add_argument("--weights", type=float, nargs="+")
+    passive.add_argument("--rebalance", choices=["monthly", "never"], default="monthly")
+    passive.add_argument("--benchmark", default="SPY")
+    passive.add_argument("--start", default="2022-01-01")
+    passive.add_argument("--end", default="2025-12-31")
+    passive.add_argument("--initial-capital", type=float, default=10000)
+    passive.add_argument("--cost-bps", type=float, default=5)
+    passive.add_argument("--quadratic-cost", type=float, default=0.0001)
+    passive.add_argument("--output", type=Path, default=Path("results/passive_baseline"))
     for name in ("synthetic", "run"):
         command = commands.add_parser(
             name,
@@ -36,6 +50,31 @@ def main(argv=None):
     if args.command == "download":
         prices = download_prices(args.output, args.ticker, args.start, args.end)
         print(f"Saved {len(prices)} adjusted observations to {args.output}")
+        return
+    if args.command == "passive":
+        paths = {}
+        for specification in args.asset:
+            name, separator, path = specification.partition("=")
+            if not separator or not name.strip() or not path or name.strip().upper() in paths:
+                parser.error("Use distinct --asset TICKER=CSV arguments")
+            paths[name.strip().upper()] = Path(path)
+        try:
+            summary = run_passive_comparison(
+                paths,
+                args.output,
+                args.start,
+                args.end,
+                args.weights,
+                args.rebalance,
+                args.initial_capital,
+                PortfolioCosts(args.cost_bps / 10000, args.quadratic_cost),
+                args.benchmark.upper(),
+            )
+        except (ValueError, FileNotFoundError) as error:
+            parser.error(str(error))
+        for _, row in summary.iterrows():
+            print(f"{row.strategy}: net return {row.total_return:.2%}; costs ${row.costs:.2f}")
+        print(f"Saved passive comparison to {args.output}")
         return
     if len(set(args.seeds)) != len(args.seeds) or min(args.seeds) < 0:
         parser.error("Seeds must be distinct nonnegative integers")

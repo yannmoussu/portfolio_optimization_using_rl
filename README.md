@@ -2,6 +2,8 @@
 
 A reproducible Python MVP for daily allocation to one asset. It compares Q-learning and SARSA with exact value iteration, passive allocation, price thresholds, and volatility targeting. The implementation uses NumPy and SciPy, without an RL framework.
 
+A first multi-asset extension adds a fixed-weight passive backtest for SPY, QQQ, and TLT. It verifies capital allocation, monthly rebalancing, and transaction costs before extending the agents. See [the passive baseline workflow](data/passive_baseline.md).
+
 ## Run the project
 
 Requirements: Python 3.13 or later, [uv](https://docs.astral.sh/uv/), and a LaTeX distribution with `latexmk` and `pdflatex` to rebuild the report.
@@ -61,6 +63,7 @@ The learned policies also remain below the exact synthetic optimum and the price
 - `src/portfolio_rl/learning.py`: TD algorithms, baselines, occupancy-weighted policy diagnostics.
 - `src/portfolio_rl/data.py`: data validation, provenance, causal features, splits, empirical calibration.
 - `src/portfolio_rl/backtest.py`: cash, execution, P&L, and risk metrics.
+- `src/portfolio_rl/multiasset.py`: passive multi-asset accounting, calendar alignment, rebalancing, and comparison to SPY buy-and-hold.
 - `src/portfolio_rl/experiments.py`: fixed candidate set, seed comparisons, selection, sensitivity studies.
 - `src/portfolio_rl/plots.py`: policy maps, training diagnostics, equity, and drawdown figures.
 - `src/portfolio_rl/reporting.py`: tables and numerical report macros generated from saved outputs.
@@ -77,6 +80,6 @@ The detailed CSVs include conditional rewards by regime and momentum, inventory 
 
 See [data/README.md](data/README.md) for source and adjustment conventions. The downloader uses [yfinance's adjusted OHLC setting](https://ranaroussi.github.io/yfinance/reference/api/yfinance.download.html). Downloaded CSVs and their provenance sidecars remain local and are ignored by Git. Reuse the local file for identical reruns: a new download can revise historical adjustment factors. The default download command does not substitute synthetic prices when the provider fails.
 
-Costs are assumptions: five basis points one way plus $0.01 times squared inventory change. Cash earns zero. Adjusted units are a total-return proxy, rather than actual share lots and dividend cash flows. The simulator is a stationary tabular approximation with limited state coverage. This MVP does not include deep RL, multiple assets, walk-forward retraining, or the larger reference MDP.
+The original single-asset costs are assumptions: five basis points one way plus $0.01 times squared inventory change. The passive multi-asset extension uses costs expressed as fractions of equity, documented in its workflow. Cash earns zero. Adjusted units are a total-return proxy, rather than actual share lots and dividend cash flows. The simulator is a stationary tabular approximation with limited state coverage. The agents on `main` remain single-asset; deep RL and walk-forward experiments are kept on their experiment branches. The larger reference MDP is not implemented.
 
 The confidential project brief stays local under `docs/`, which remains ignored by Git.

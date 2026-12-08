@@ -1,4 +1,4 @@
-.PHONY: setup test download run smoke report
+.PHONY: setup test download run smoke report passive
 
 setup:
 	uv sync --locked --no-editable
@@ -13,6 +13,9 @@ download:
 
 run:
 	uv run --no-editable portfolio-rl run
+
+passive:
+	uv run --no-editable portfolio-rl passive --asset SPY=data/spy_extended.csv --asset QQQ=data/qqq_extended.csv --asset TLT=data/tlt_adjusted.csv
 
 smoke:
 	uv run --no-editable portfolio-rl run --steps 100 --seeds 0 --output tmp/smoke

@@ -1,0 +1,82 @@
+{
+  "purpose": "Fixed passive baseline and accounting verification; no parameter selection",
+  "assets": [
+    "SPY",
+    "QQQ",
+    "TLT"
+  ],
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "cash_target": 0.0,
+  "rebalance": "monthly",
+  "rebalancing_rule": "Entry and the first available execution open of each month",
+  "initial_capital": 10000,
+  "costs": {
+    "proportional": 0.0005,
+    "quadratic": 0.0001
+  },
+  "benchmark": "SPY",
+  "requested_start": "2022-01-01",
+  "requested_end": "2025-12-31",
+  "first_signal": "2022-01-03",
+  "first_execution": "2022-01-04",
+  "last_valuation": "2025-12-31",
+  "observations": 1001,
+  "execution": "Close signal, next adjusted open trade, following adjusted open valuation",
+  "accounting": "Fractional adjusted units; zero cash yield; terminal mark to market",
+  "alignment": "Common coverage; identical calendars required; no missing prices filled",
+  "source_sha256": "7848bbd3943f343101c967a0fa6e085a2fa1d5956d2e638af0b299ffa13e7ca7",
+  "inputs": {
+    "SPY": {
+      "sha256": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+      "provenance": {
+        "ticker": "SPY",
+        "source": "Yahoo Finance via yfinance",
+        "source_url": "https://finance.yahoo.com/quote/SPY/history/",
+        "start_inclusive": "1993-01-01",
+        "end_exclusive": "2026-12-08",
+        "auto_adjust": true,
+        "retrieved_at_utc": "2026-12-08T18:32:10.708591+00:00",
+        "rows": 8522,
+        "first_date": "1993-01-29",
+        "last_date": "2026-12-07",
+        "sha256": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc"
+      }
+    },
+    "QQQ": {
+      "sha256": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+      "provenance": {
+        "ticker": "QQQ",
+        "source": "Yahoo Finance via yfinance",
+        "source_url": "https://finance.yahoo.com/quote/QQQ/history/",
+        "start_inclusive": "1993-01-01",
+        "end_exclusive": "2026-01-01",
+        "auto_adjust": true,
+        "retrieved_at_utc": "2026-12-08T18:46:19.742848+00:00",
+        "rows": 6746,
+        "first_date": "1999-03-10",
+        "last_date": "2025-12-31",
+        "sha256": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe"
+      }
+    },
+    "TLT": {
+      "sha256": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c",
+      "provenance": {
+        "ticker": "TLT",
+        "source": "Yahoo Finance via yfinance",
+        "source_url": "https://finance.yahoo.com/quote/TLT/history/",
+        "start_inclusive": "2002-01-01",
+        "end_exclusive": "2026-01-01",
+        "auto_adjust": true,
+        "retrieved_at_utc": "2026-12-08T19:08:21.652378+00:00",
+        "rows": 5895,
+        "first_date": "2002-07-30",
+        "last_date": "2025-12-31",
+        "sha256": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c"
+      }
+    }
+  }
+}
