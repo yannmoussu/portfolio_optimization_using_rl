@@ -89,15 +89,20 @@ def allocation_backtest(transitions, policy, costs=None, initial_capital=10000):
     for decision_date, row in transitions.iterrows():
         if previous_exit is not None and row.execution_date != previous_exit:
             raise ValueError("Backtest transitions must form a continuous opening-price path")
-        signal_weight = shares * row.signal_price / (cash + shares * row.signal_price)
+        signal_weight = float(
+            np.clip(shares * row.signal_price / (cash + shares * row.signal_price), 0, 1)
+        )
         target = float(policy(row, signal_weight))
         start = cash + shares * row.execution_price
         if not np.isclose(start, equity):
             raise RuntimeError("Opening equity must equal the preceding valuation")
-        weight = shares * row.execution_price / start
+        weight = float(np.clip(shares * row.execution_price / start, 0, 1))
         net, next_weight, cost, trade = allocation_step(weight, target, row["return"], costs)
         shares = start * float(weight + trade) / row.execution_price
         cash = start * (1 - float(cost)) - shares * row.execution_price
+        if cash < -1e-7:
+            raise RuntimeError("Execution cannot borrow cash")
+        cash = max(cash, 0.0)
         equity = cash + shares * row.exit_price
         executed_weight = float((weight + trade) / (1 - cost))
         rows.append(
