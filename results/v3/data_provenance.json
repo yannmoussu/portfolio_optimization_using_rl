@@ -1,0 +1,41 @@
+{
+  "SPY": {
+    "ticker": "SPY",
+    "source": "Yahoo Finance via yfinance",
+    "source_url": "https://finance.yahoo.com/quote/SPY/history/",
+    "start_inclusive": "1993-01-01",
+    "end_exclusive": "2026-12-08",
+    "auto_adjust": true,
+    "retrieved_at_utc": "2026-12-08T18:32:10.708591+00:00",
+    "rows": 8522,
+    "first_date": "1993-01-29",
+    "last_date": "2026-12-07",
+    "sha256": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc"
+  },
+  "QQQ": {
+    "ticker": "QQQ",
+    "source": "Yahoo Finance via yfinance",
+    "source_url": "https://finance.yahoo.com/quote/QQQ/history/",
+    "start_inclusive": "1993-01-01",
+    "end_exclusive": "2026-01-01",
+    "auto_adjust": true,
+    "retrieved_at_utc": "2026-12-08T18:46:19.742848+00:00",
+    "rows": 6746,
+    "first_date": "1999-03-10",
+    "last_date": "2025-12-31",
+    "sha256": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe"
+  },
+  "IWM": {
+    "ticker": "IWM",
+    "source": "Yahoo Finance via yfinance",
+    "source_url": "https://finance.yahoo.com/quote/IWM/history/",
+    "start_inclusive": "1993-01-01",
+    "end_exclusive": "2026-01-01",
+    "auto_adjust": true,
+    "retrieved_at_utc": "2026-12-08T18:46:21.637441+00:00",
+    "rows": 6438,
+    "first_date": "2000-05-26",
+    "last_date": "2025-12-31",
+    "sha256": "8b9686c0af38497f8584b8e4b93a5744ff06c69309785f32cac1401e703a9b29"
+  }
+}

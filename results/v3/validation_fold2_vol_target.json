@@ -1,0 +1,18 @@
+[
+  {
+    "fold": 2,
+    "family": "vol_target",
+    "seed": -1,
+    "net_pnl": 6842.6902316356645,
+    "total_return": 0.6842690231635664,
+    "log_return": 0.5213316555334943,
+    "annual_return": 0.13979927064403364,
+    "sharpe": 1.1275130515698963,
+    "max_drawdown": -0.11600354918459,
+    "costs": 35.33029380944927,
+    "turnover": 4.949822600234943,
+    "mean_exposure": 0.9631955941358172,
+    "observations": 1004,
+    "elapsed_seconds": 0
+  }
+]

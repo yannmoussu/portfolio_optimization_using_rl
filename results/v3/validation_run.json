@@ -1,0 +1,25 @@
+{
+  "protocol_sha256": "7103d7059a824c06ea3a6ae9654ed6c552fede2dc5affb4df89d014f45bda418",
+  "data_sha256": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+  "auxiliary_sha256": {
+    "QQQ": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+    "IWM": "8b9686c0af38497f8584b8e4b93a5744ff06c69309785f32cac1401e703a9b29"
+  },
+  "implementation_revision": "f2b235f241d8af7e2ac4bbb1ec1be79f1cb44202",
+  "families": [
+    "buy_hold",
+    "cash",
+    "trend_200",
+    "vol_target",
+    "exact",
+    "q_learning",
+    "sarsa",
+    "double_dqn",
+    "long_double_dqn",
+    "pooled_double_dqn"
+  ],
+  "elapsed_seconds": 179.22188595899206,
+  "machine": "arm64",
+  "processor": "arm",
+  "python_version": "3.13.9"
+}
