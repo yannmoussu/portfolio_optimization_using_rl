@@ -1,6 +1,7 @@
 import argparse
 import json
 import platform
+import shutil
 import subprocess
 import time
 from dataclasses import asdict, replace
@@ -31,15 +32,56 @@ def median_policy(policies):
     return lambda row, weight: float(np.median([policy(row, weight) for policy in policies]))
 
 
+def input_identity(protocol_path, data_path, protocol):
+    identity = {"protocol_sha256": file_hash(protocol_path), "data_sha256": file_hash(data_path)}
+    if protocol.get("auxiliary_data"):
+        identity["auxiliary_sha256"] = {
+            name: file_hash(path) for name, path in protocol["auxiliary_data"].items()
+        }
+    return identity
+
+
+def reuse_compatible_validation(protocol, data_path, output):
+    reuse = protocol.get("reuse_validation")
+    if not reuse:
+        return
+    original = json.loads(Path(reuse["protocol"]).read_text())
+    for key, value in original.items():
+        if key != "candidate_families" and protocol.get(key) != value:
+            raise ValueError(f"Cannot reuse validation after changing {key}")
+    source = Path(reuse["directory"])
+    expected = input_identity(reuse["protocol"], data_path, original)
+    if json.loads((source / "identity.json").read_text()) != expected:
+        raise ValueError("Reused validation has incompatible provenance")
+    for path in source.glob("validation_fold*.json"):
+        destination = output / path.name
+        if not destination.exists():
+            shutil.copyfile(path, destination)
+
+
 def fit_policy(family, seed, training, space, model, protocol, costs, artifact):
     if family in allocation_heuristics():
         return allocation_heuristics()[family], {"elapsed_seconds": 0}
-    if family == "double_dqn":
+    if family.endswith("dqn"):
         from portfolio_rl.deep import train_double_dqn
 
-        return train_double_dqn(
-            training, space.actions, costs, seed, protocol["dqn"], artifact.with_suffix(".pt")
+        counts = {"SPY": len(training)}
+        pooled = [training]
+        if family == "pooled_double_dqn":
+            for name, path in protocol["auxiliary_data"].items():
+                auxiliary = allocation_dataset(load_prices(path))
+                auxiliary = auxiliary.loc[
+                    (auxiliary.index >= training.index.min())
+                    & (auxiliary.exit_date <= training.exit_date.max())
+                ]
+                pooled.append(auxiliary)
+                counts[name] = len(auxiliary)
+        parameters = {**protocol["dqn"], **protocol.get("dqn_variants", {}).get(family, {})}
+        policy, information = train_double_dqn(
+            pd.concat(pooled), space.actions, costs, seed, parameters, artifact.with_suffix(".pt")
         )
+        information["training_rows_by_asset"] = counts
+        return policy, information
     if family == "exact":
         started = time.perf_counter()
         policy, _, _ = value_iteration(model)
@@ -115,11 +157,12 @@ def validate(protocol_path, data_path, output, families=None):
     output.mkdir(parents=True, exist_ok=True)
     artifacts = output / "models"
     artifacts.mkdir(exist_ok=True)
-    identity = {"protocol_sha256": file_hash(protocol_path), "data_sha256": file_hash(data_path)}
+    identity = input_identity(protocol_path, data_path, protocol)
     identity_path = output / "identity.json"
     if identity_path.exists() and json.loads(identity_path.read_text()) != identity:
         raise ValueError("Output belongs to a different dataset or protocol")
     write_json(identity_path, identity)
+    reuse_compatible_validation(protocol, data_path, output)
     dataset = allocation_dataset(load_prices(data_path))
     windows = []
     for fold, (start, end) in enumerate(protocol["validation_windows"]):
@@ -131,7 +174,7 @@ def validate(protocol_path, data_path, output, families=None):
             result_path = output / f"validation_fold{fold}_{family}.json"
             if result_path.exists():
                 continue
-            stochastic = family in {"q_learning", "sarsa", "double_dqn"}
+            stochastic = family in {"q_learning", "sarsa"} or family.endswith("dqn")
             seeds = protocol["seeds"] if stochastic else [-1]
             policies, records = [], []
             for seed in seeds:
@@ -202,7 +245,7 @@ def validate(protocol_path, data_path, output, families=None):
 def finalize(protocol_path, data_path, output):
     protocol = json.loads(Path(protocol_path).read_text())
     output = Path(output)
-    identity = {"protocol_sha256": file_hash(protocol_path), "data_sha256": file_hash(data_path)}
+    identity = input_identity(protocol_path, data_path, protocol)
     if json.loads((output / "identity.json").read_text()) != identity:
         raise ValueError("Validation provenance mismatch")
     selection_path = output / "selection.json"
@@ -232,7 +275,7 @@ def finalize(protocol_path, data_path, output):
     training, evaluation, space, costs, model, metadata = setup_window(
         dataset, *protocol["holdout"], protocol
     )
-    stochastic = winner in {"q_learning", "sarsa", "double_dqn"}
+    stochastic = winner in {"q_learning", "sarsa"} or winner.endswith("dqn")
     seeds = protocol["seeds"] if stochastic else [-1]
     fitted = []
     for seed in seeds:
