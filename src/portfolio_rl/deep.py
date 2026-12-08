@@ -64,6 +64,13 @@ def build_replay(training, actions, costs, scaler):
     )
 
 
+@torch.no_grad()
+def double_dqn_targets(network, target, successors, rewards, gamma):
+    next_actions = network(successors).argmax(dim=1, keepdim=True)
+    continuation = target(successors).gather(1, next_actions).squeeze(1)
+    return rewards + gamma * continuation
+
+
 def train_double_dqn(training, actions, costs, seed, parameters, checkpoint):
     started = time.perf_counter()
     torch.set_num_threads(1)
@@ -90,10 +97,9 @@ def train_double_dqn(training, actions, costs, seed, parameters, checkpoint):
         indices = torch.as_tensor(
             rng.integers(len(states), size=parameters["batch_size"]), device=device
         )
-        with torch.no_grad():
-            next_actions = network(successors[indices]).argmax(dim=1, keepdim=True)
-            continuation = target(successors[indices]).gather(1, next_actions).squeeze(1)
-            desired = rewards[indices] + parameters["gamma"] * continuation
+        desired = double_dqn_targets(
+            network, target, successors[indices], rewards[indices], parameters["gamma"]
+        )
         actual = network(states[indices]).gather(1, chosen[indices, None]).squeeze(1)
         loss = criterion(actual, desired)
         optimizer.zero_grad(set_to_none=True)
