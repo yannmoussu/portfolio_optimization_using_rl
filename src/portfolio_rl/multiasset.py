@@ -1,6 +1,7 @@
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from urllib.parse import quote
 
 import numpy as np
 import pandas as pd
@@ -192,23 +193,47 @@ def run_passive_comparison(
         np.full(len(panel.assets), 1 / len(panel.assets)) if weights is None else weights,
         len(panel.assets),
     )
-    portfolio = passive_backtest(panel, targets, rebalance, initial_capital, costs)
-    benchmark_weights = np.zeros(len(panel.assets))
-    benchmark_weights[panel.assets.index(benchmark)] = 1.0
-    reference = passive_backtest(panel, benchmark_weights, "never", initial_capital, costs)
+    strategies = {
+        "fixed_weight_portfolio": {
+            "weights": targets.tolist(),
+            "rebalance": rebalance,
+            "file": "portfolio.csv",
+        }
+    }
+    for name in (benchmark, *(asset for asset in panel.assets if asset != benchmark)):
+        asset_weights = np.zeros(len(panel.assets))
+        asset_weights[panel.assets.index(name)] = 1.0
+        strategies[f"{name}_buy_hold"] = {
+            "weights": asset_weights.tolist(),
+            "rebalance": "never",
+            "file": "benchmark.csv"
+            if name == benchmark
+            else f"buy_hold_{quote(name, safe='')}.csv",
+        }
+    paths = {
+        name: passive_backtest(
+            panel, strategy["weights"], strategy["rebalance"], initial_capital, costs
+        )
+        for name, strategy in strategies.items()
+    }
+    portfolio = paths["fixed_weight_portfolio"]
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    portfolio.to_csv(output / "portfolio.csv", float_format="%.10f")
-    reference.to_csv(output / "benchmark.csv", float_format="%.10f")
+    for name, path in paths.items():
+        path.to_csv(output / strategies[name]["file"], float_format="%.10f")
     summary = pd.DataFrame(
         [
-            {"strategy": "fixed_weight_portfolio", **passive_metrics(portfolio, initial_capital)},
-            {"strategy": f"{benchmark}_buy_hold", **passive_metrics(reference, initial_capital)},
+            {"strategy": name, **passive_metrics(path, initial_capital)}
+            for name, path in paths.items()
         ]
     )
+    benchmark_return = summary.loc[
+        summary.strategy == f"{benchmark}_buy_hold", "total_return"
+    ].iloc[0]
+    summary["excess_return_vs_benchmark"] = summary.total_return - benchmark_return
     summary.to_csv(output / "summary.csv", index=False)
     manifest = {
-        "purpose": "Fixed passive baseline and accounting verification; no parameter selection",
+        "purpose": "Fixed portfolio and individual-asset buy-and-hold; no parameter selection",
         "assets": list(panel.assets),
         "weights": targets.tolist(),
         "cash_target": max(0.0, float(1 - targets.sum())),
@@ -217,6 +242,8 @@ def run_passive_comparison(
         "initial_capital": initial_capital,
         "costs": asdict(costs),
         "benchmark": benchmark,
+        "strategies": strategies,
+        "excess_return_definition": "Difference in cumulative net returns against the benchmark",
         "requested_start": str(start),
         "requested_end": str(end),
         "first_signal": str(portfolio.signal_date.iloc[0].date()),

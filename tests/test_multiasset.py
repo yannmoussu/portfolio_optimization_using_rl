@@ -102,8 +102,56 @@ def test_comparison_outputs_use_identical_sessions_and_record_provenance(tmp_pat
     benchmark = pd.read_csv(output / "benchmark.csv")
     manifest = json.loads((output / "manifest.json").read_text())
     assert portfolio.valuation_date.tolist() == benchmark.valuation_date.tolist()
-    assert summary.observations.tolist() == [2, 2]
+    assert summary.observations.tolist() == [2, 2, 2]
     assert manifest["weights"] == [0.5, 0.5]
     assert manifest["cash_target"] == 0
     assert set(manifest["inputs"]) == set(paths)
     assert len(manifest["inputs"]["SPY"]["sha256"]) == 64
+
+
+def test_individual_references_hold_one_asset_and_report_excess_returns(tmp_path):
+    paths = {}
+    data = {"SPY": [100, 100, 120, 90], "QQQ": [100, 100, 80, 110], "TLT": [100, 100, 95, 105]}
+    for name, openings in data.items():
+        paths[name] = tmp_path / f"{name}.csv"
+        prices(openings).to_csv(paths[name], index_label="Date")
+    output = tmp_path / "results"
+    summary = run_passive_comparison(paths, output, "2024-01-01", "2024-01-31")
+    metrics = summary.set_index("strategy")
+    manifest = json.loads((output / "manifest.json").read_text())
+    assert len(summary) == 4
+    assert metrics.loc["SPY_buy_hold", "excess_return_vs_benchmark"] == 0
+    benchmark = pd.read_csv(output / "benchmark.csv")
+    for asset, openings in data.items():
+        specification = manifest["strategies"][f"{asset}_buy_hold"]
+        path = pd.read_csv(output / specification["file"])
+        assert specification["rebalance"] == "never"
+        assert path.execution_date.tolist() == benchmark.execution_date.tolist()
+        assert path.valuation_date.tolist() == benchmark.valuation_date.tolist()
+        assert path.cost.iloc[1:].sum() == 0
+        assert path.rebalanced.sum() == 1
+        assert np.allclose(path[f"weight_{asset}"], 1)
+        for other in data.keys() - {asset}:
+            assert (path[f"shares_{other}"] == 0).all()
+        expected = (10000 - path.cost.iloc[0]) * openings[-1] / openings[1]
+        assert path.equity.iloc[-1] == pytest.approx(expected)
+        expected_excess = (
+            metrics.loc[f"{asset}_buy_hold", "total_return"]
+            - metrics.loc["SPY_buy_hold", "total_return"]
+        )
+        assert metrics.loc[f"{asset}_buy_hold", "excess_return_vs_benchmark"] == pytest.approx(
+            expected_excess
+        )
+
+
+def test_benchmark_choice_remains_explicit_when_all_assets_are_compared(tmp_path):
+    paths = {}
+    for name, openings in {"SPY": [100, 100, 120, 90], "OTHER": [100, 100, 80, 110]}.items():
+        paths[name] = tmp_path / f"{name}.csv"
+        prices(openings).to_csv(paths[name], index_label="Date")
+    output = tmp_path / "results"
+    summary = run_passive_comparison(paths, output, "2024-01-01", "2024-01-31", benchmark="OTHER")
+    manifest = json.loads((output / "manifest.json").read_text())
+    assert manifest["strategies"]["OTHER_buy_hold"]["file"] == "benchmark.csv"
+    assert manifest["strategies"]["SPY_buy_hold"]["file"] == "buy_hold_SPY.csv"
+    assert summary.set_index("strategy").loc["OTHER_buy_hold", "excess_return_vs_benchmark"] == 0

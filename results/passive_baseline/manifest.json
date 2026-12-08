@@ -1,5 +1,5 @@
 {
-  "purpose": "Fixed passive baseline and accounting verification; no parameter selection",
+  "purpose": "Fixed portfolio and individual-asset buy-and-hold; no parameter selection",
   "assets": [
     "SPY",
     "QQQ",
@@ -19,6 +19,45 @@
     "quadratic": 0.0001
   },
   "benchmark": "SPY",
+  "strategies": {
+    "fixed_weight_portfolio": {
+      "weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "rebalance": "monthly",
+      "file": "portfolio.csv"
+    },
+    "SPY_buy_hold": {
+      "weights": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rebalance": "never",
+      "file": "benchmark.csv"
+    },
+    "QQQ_buy_hold": {
+      "weights": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "rebalance": "never",
+      "file": "buy_hold_QQQ.csv"
+    },
+    "TLT_buy_hold": {
+      "weights": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "rebalance": "never",
+      "file": "buy_hold_TLT.csv"
+    }
+  },
+  "excess_return_definition": "Difference in cumulative net returns against the benchmark",
   "requested_start": "2022-01-01",
   "requested_end": "2025-12-31",
   "first_signal": "2022-01-03",
@@ -28,7 +67,7 @@
   "execution": "Close signal, next adjusted open trade, following adjusted open valuation",
   "accounting": "Fractional adjusted units; zero cash yield; terminal mark to market",
   "alignment": "Common coverage; identical calendars required; no missing prices filled",
-  "source_sha256": "7848bbd3943f343101c967a0fa6e085a2fa1d5956d2e638af0b299ffa13e7ca7",
+  "source_sha256": "aa9aad6f3a120c57faac5e39c10af4c597860276f43e88703f052308cc3354e0",
   "inputs": {
     "SPY": {
       "sha256": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
