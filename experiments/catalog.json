@@ -1,39 +1,13 @@
 {
-  "purpose": "Inventory of all tested implementations consolidated on dev; inclusion is not model promotion",
+  "purpose": "Inventory of tested implementations on main; method availability is separate from strategy selection",
   "integration_date": "2026-12-09",
-  "development_branch": "dev",
-  "release_branch": "main",
   "baseline_main_revision": "2501ecba42d01fca11a1ed6c062446ccc211b23e",
   "branch_policy": {
-    "dev": "All tested methods, implementations, protocols, and historical outcomes",
-    "main": "Selected best solution and the final report at project finalization"
+    "main": "Tested project code, research implementations, and recorded method outcomes",
+    "experiment/*": "One temporary research improvement branched from main and merged after correctness checks",
+    "feature/*": "One temporary implementation change branched from main",
+    "chore/*": "One temporary maintenance change branched from main"
   },
-  "source_branches": [
-    {
-      "branch": "experiment/normalized-allocation",
-      "revision": "3a61afd76f1adef9e80bda09703d97f33ebe4c64"
-    },
-    {
-      "branch": "experiment/double-dqn",
-      "revision": "f66ab50b91515193896ac41033add467c9fddb3b"
-    },
-    {
-      "branch": "experiment/pooled-dqn",
-      "revision": "b45b00b31f105fe845abeb72e3d8da954339aabe"
-    },
-    {
-      "branch": "feature/multiasset-environment",
-      "revision": "2501ecba42d01fca11a1ed6c062446ccc211b23e"
-    },
-    {
-      "branch": "experiment/multiasset-double-dqn",
-      "revision": "0aff5b76fcaefffd4c5885c93f756cd6595df245"
-    },
-    {
-      "branch": "experiment/multiasset-five-session",
-      "revision": "f8e2a3d1b7b3c707d5ff2b5cd60065dd052c68d6"
-    }
-  ],
   "methods": [
     {
       "id": "inventory_td",
@@ -244,5 +218,75 @@
     "transitions_per_passive_reference": 1001,
     "new_training_performed": false,
     "historical_final_evaluation_reopened": false
+  },
+  "default_branch": "main",
+  "workflow": {
+    "name": "Single main branch with short-lived work branches, inspired by GitHub Flow",
+    "reference": "https://docs.github.com/en/get-started/using-github/github-flow",
+    "active_research_tracks": 1,
+    "start_from": "main",
+    "branch_prefixes": [
+      "experiment/",
+      "feature/",
+      "chore/"
+    ],
+    "merge_requirement": "Completed, reviewable change with make test-deep passing; retain the recorded research outcome even when performance is negative",
+    "pull_requests": "Optional for solo work; useful when a separate review is desired",
+    "after_merge": "Delete the completed branch; preserve meaningful experiment checkpoints with tags and protocol/result records",
+    "history": "Preserve merge history; do not rewrite published commits",
+    "report_publication": "Keep updating the report locally; publish it on main at project finalization"
+  },
+  "archived_sources": [
+    {
+      "former_branch": "experiment/normalized-allocation",
+      "archive_tag": "archive/experiment/normalized-allocation",
+      "revision": "3a61afd76f1adef9e80bda09703d97f33ebe4c64"
+    },
+    {
+      "former_branch": "experiment/double-dqn",
+      "archive_tag": "archive/experiment/double-dqn",
+      "revision": "f66ab50b91515193896ac41033add467c9fddb3b"
+    },
+    {
+      "former_branch": "experiment/pooled-dqn",
+      "archive_tag": "archive/experiment/pooled-dqn",
+      "revision": "b45b00b31f105fe845abeb72e3d8da954339aabe"
+    },
+    {
+      "former_branch": "feature/multiasset-environment",
+      "archive_tag": "archive/feature/multiasset-environment",
+      "revision": "2501ecba42d01fca11a1ed6c062446ccc211b23e"
+    },
+    {
+      "former_branch": "experiment/multiasset-double-dqn",
+      "archive_tag": "archive/experiment/multiasset-double-dqn",
+      "revision": "0aff5b76fcaefffd4c5885c93f756cd6595df245"
+    },
+    {
+      "former_branch": "experiment/multiasset-five-session",
+      "archive_tag": "archive/experiment/multiasset-five-session",
+      "revision": "f8e2a3d1b7b3c707d5ff2b5cd60065dd052c68d6"
+    }
+  ],
+  "migration_checkpoints": [
+    {
+      "former_branch": "main",
+      "archive_tag": "archive/main-before-single-branch",
+      "revision": "2501ecba42d01fca11a1ed6c062446ccc211b23e"
+    },
+    {
+      "former_branch": "dev",
+      "archive_tag": "archive/dev-integration",
+      "revision": "2c5bb2392039ff42314aa4425d72ba17b16fa3f2"
+    }
+  ],
+  "strategy_selection": {
+    "software_merge_selects_a_policy": false,
+    "rule": "Activate a retained strategy only through an explicit recorded choice justified by its declared evaluation protocol",
+    "last_recorded_promotion_decisions": [
+      "results/multiasset_dqn/decision.json",
+      "results/multiasset_five_session/decision.json"
+    ],
+    "migration_changes_strategy": false
   }
 }
