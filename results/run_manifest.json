@@ -1,0 +1,132 @@
+{
+  "training": {
+    "steps": 350000,
+    "episode_length": 250,
+    "alpha": 0.1,
+    "epsilon_start": 0.8,
+    "epsilon_end": 0.02
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "state_space": {
+    "inventory_cap": 5,
+    "price_bins": 10
+  },
+  "synthetic": {
+    "price_min": 95.0,
+    "price_max": 104.0,
+    "sigma_low": 0.02,
+    "sigma_high": 0.05,
+    "momentum": 0.005,
+    "impact": 0.0,
+    "low_to_high": 0.05,
+    "high_to_low": 0.2
+  },
+  "synthetic_results": {
+    "grid": {
+      "Reference grid": {
+        "flat_probability": 0.99749487016557,
+        "boundary_probability": 0.19749487016557268
+      },
+      "Refined grid": {
+        "flat_probability": 0.24078075142646732,
+        "boundary_probability": 0.31771804476161525
+      }
+    },
+    "reward_variants": {
+      "R2": {
+        "proportional": 0.0005,
+        "quadratic": 0.01,
+        "risk": 0,
+        "carrying": 0.0
+      },
+      "R3": {
+        "proportional": 0.0005,
+        "quadratic": 0.01,
+        "risk": 0.001,
+        "carrying": 0.0
+      }
+    },
+    "sensitivity_evaluations": 11
+  },
+  "historical_results": {
+    "data_sha256": "4b3a2e7b7c2ab11a048e07c99a40ac4b5f7ba2f189e3b6937a63c598c089081c",
+    "provenance": {
+      "ticker": "SPY",
+      "source": "Yahoo Finance via yfinance",
+      "source_url": "https://finance.yahoo.com/quote/SPY/history/",
+      "start_inclusive": "2010-01-01",
+      "end_exclusive": "2026-01-01",
+      "auto_adjust": true,
+      "retrieved_at_utc": "2026-12-08T18:02:35.303108+00:00",
+      "rows": 4024,
+      "first_date": "2010-01-04",
+      "last_date": "2025-12-31",
+      "sha256": "4b3a2e7b7c2ab11a048e07c99a40ac4b5f7ba2f189e3b6937a63c598c089081c"
+    },
+    "splits": {
+      "training": {
+        "decision_start": "2010-02-02",
+        "decision_end": "2018-12-27",
+        "last_exit": "2018-12-31",
+        "rows": 2242
+      },
+      "validation": {
+        "decision_start": "2019-01-02",
+        "decision_end": "2021-12-29",
+        "last_exit": "2021-12-31",
+        "rows": 755
+      },
+      "test": {
+        "decision_start": "2022-01-03",
+        "decision_end": "2025-12-29",
+        "last_exit": "2025-12-31",
+        "rows": 1001
+      }
+    },
+    "discretization": {
+      "price_edges": [
+        -0.021633283273528068,
+        -0.008872669164951219,
+        -0.0015718104808982508,
+        0.0036356126271056785,
+        0.007649853686537811,
+        0.0112239819977765,
+        0.015436379581914171,
+        0.019716765489346647,
+        0.025303434994593046
+      ],
+      "volatility_threshold": 0.007030144586869848,
+      "momentum_neutral": 0.002
+    },
+    "calibration": {
+      "reference_price": 158.0948514144,
+      "sigma": [
+        0.006286335322486175,
+        0.011475843077910986
+      ],
+      "unseen_market_states": [
+        1,
+        2,
+        48,
+        54,
+        55
+      ],
+      "training_transitions": 2242
+    },
+    "selection": {
+      "q_learning": "R3",
+      "sarsa": "R2",
+      "value_iteration": "R2"
+    },
+    "selection_rule": "Highest mean validation Sharpe across fixed training seeds",
+    "candidate_count": 6,
+    "initial_capital_usd": 10000,
+    "execution": "Close signal; next adjusted open execution; following open valuation",
+    "terminal_inventory": "Marked to market; not liquidated"
+  },
+  "implementation_revision": "a27d598a70380fd1686495059543b84395c7b903"
+}
