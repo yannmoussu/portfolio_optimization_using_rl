@@ -1,11 +1,11 @@
-.PHONY: setup test download run smoke report passive
+.PHONY: setup test download run smoke report passive environment-check
 
 setup:
 	uv sync --locked --no-editable
 
 test:
-	uv run --no-editable ruff check src tests
-	uv run --no-editable ruff format --check src tests
+	uv run --no-editable ruff check src tests scripts
+	uv run --no-editable ruff format --check src tests scripts
 	uv run --no-editable pytest -q
 
 download:
@@ -16,6 +16,9 @@ run:
 
 passive:
 	uv run --no-editable portfolio-rl passive --asset SPY=data/spy_extended.csv --asset QQQ=data/qqq_extended.csv --asset TLT=data/tlt_adjusted.csv
+
+environment-check:
+	uv run --no-editable python scripts/check_multiasset_environment.py
 
 smoke:
 	uv run --no-editable portfolio-rl run --steps 100 --seeds 0 --output tmp/smoke

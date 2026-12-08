@@ -77,6 +77,36 @@ def rebalance_trade(weights, targets, costs):
     return cost, targets * (1 - cost) - weights
 
 
+def execute_allocation(cash, shares, prices, targets, costs):
+    shares, prices = np.asarray(shares, dtype=float), np.asarray(prices, dtype=float)
+    if (
+        shares.ndim != 1
+        or shares.shape != prices.shape
+        or not len(shares)
+        or not np.isfinite(shares).all()
+        or not np.isfinite(prices).all()
+        or not np.isfinite(cash)
+        or cash < 0
+        or (shares < 0).any()
+        or (prices <= 0).any()
+    ):
+        raise ValueError("Execution requires finite nonnegative positions and positive prices")
+    equity = float(cash + shares @ prices)
+    if equity <= 0:
+        raise ValueError("Execution requires positive portfolio equity")
+    if targets is None:
+        return float(cash), shares.copy(), 0.0, np.zeros(len(shares))
+    targets = validate_weights(targets, len(shares))
+    cost_fraction, trade_fractions = rebalance_trade(shares * prices / equity, targets, costs)
+    trade_notional = equity * trade_fractions
+    new_shares = equity * targets * (1 - cost_fraction) / prices
+    cost = equity * cost_fraction
+    new_cash = equity - new_shares @ prices - cost
+    if new_cash < -1e-8:
+        raise RuntimeError("Rebalancing cannot borrow cash")
+    return max(float(new_cash), 0.0), new_shares, cost, trade_notional
+
+
 def passive_backtest(panel, weights, rebalance="monthly", initial_capital=10000, costs=None):
     targets = validate_weights(weights, len(panel.assets))
     if rebalance not in {"monthly", "never"}:
@@ -102,19 +132,10 @@ def passive_backtest(panel, weights, rebalance="monthly", initial_capital=10000,
             raise RuntimeError("Opening equity differs from the preceding valuation")
         month = execution.to_period("M")
         rebalanced = index == 0 or (rebalance == "monthly" and month != previous_month)
-        if rebalanced:
-            opening_weights = shares * opening / equity_before
-            cost_fraction, trade_fractions = rebalance_trade(opening_weights, targets, costs)
-            trade_notional = equity_before * trade_fractions
-            share_changes = trade_notional / opening
-            shares = equity_before * targets * (1 - cost_fraction) / opening
-            cost = equity_before * cost_fraction
-            cash = equity_before - shares @ opening - cost
-            if cash < -1e-8:
-                raise RuntimeError("Rebalancing cannot borrow cash")
-            cash = max(float(cash), 0.0)
-        else:
-            cost, trade_notional, share_changes = 0.0, np.zeros(len(shares)), np.zeros(len(shares))
+        cash, shares, cost, trade_notional = execute_allocation(
+            cash, shares, opening, targets if rebalanced else None, costs
+        )
+        share_changes = trade_notional / opening
         equity_after_trade = float(cash + shares @ opening)
         values = shares * exit_prices
         equity = float(cash + values.sum())

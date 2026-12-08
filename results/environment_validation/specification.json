@@ -1,0 +1,84 @@
+{
+  "assets": [
+    "SPY",
+    "QQQ",
+    "TLT"
+  ],
+  "observation_names": [
+    "SPY_return_1",
+    "SPY_momentum_5",
+    "SPY_momentum_20",
+    "SPY_volatility_20",
+    "SPY_relative_20",
+    "QQQ_return_1",
+    "QQQ_momentum_5",
+    "QQQ_momentum_20",
+    "QQQ_volatility_20",
+    "QQQ_relative_20",
+    "TLT_return_1",
+    "TLT_momentum_5",
+    "TLT_momentum_20",
+    "TLT_volatility_20",
+    "TLT_relative_20",
+    "weight_SPY",
+    "weight_QQQ",
+    "weight_TLT",
+    "weight_cash"
+  ],
+  "observation_shape": [
+    19
+  ],
+  "actions": {
+    "hold": null,
+    "cash": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "SPY": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "QQQ": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "TLT": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "equal_weight": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ]
+  },
+  "costs": {
+    "proportional": 0.0005,
+    "quadratic": 0.0001
+  },
+  "initial_capital": 10000.0,
+  "lookback_sessions": 20,
+  "benchmark": "SPY",
+  "observation_timing": "Features and portfolio weights use the signal close only",
+  "execution_timing": "An action chosen at the signal close executes at the next open",
+  "reward": "Net log wealth growth minus benchmark net log growth, in basis points",
+  "reward_valuation": "Next close; terminal mark uses the passive reference's last open",
+  "terminal_observation": "Zero absorbing observation; another step requires reset",
+  "constraints": "Nonnegative allocations, at most 100 percent invested, zero cash yield",
+  "validation": "Passive accounting equivalence only; no learned policy evaluated",
+  "first_signal": "2022-01-03",
+  "last_valuation": "2025-12-31",
+  "source_sha256": {
+    "environment.py": "0d1e5d9dbe392f544ba350de7b60e97aa2ed8d6bbcbdf52b3ce5ef2b59b6963a",
+    "multiasset.py": "51d6d80a406ada2040a9cb47fcd609e3721a247b4aa7a6a81d370f86eae63e06"
+  },
+  "input_sha256": {
+    "SPY": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+    "QQQ": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+    "TLT": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c"
+  }
+}
