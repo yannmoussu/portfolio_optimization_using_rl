@@ -35,6 +35,11 @@ def allocation_dataset(prices):
     dates = pd.Series(prices.index, index=prices.index)
     result["execution_date"] = dates.shift(-1)
     result["exit_date"] = dates.shift(-2)
+    result["signal_price"] = prices.Close
+    result["execution_price"] = prices.Open.shift(-1)
+    result["exit_price"] = prices.Open.shift(-2)
+    result["opening_gap"] = prices.Open.shift(-1) / prices.Close - 1
+    result["session_return"] = prices.Close.shift(-1) / prices.Open.shift(-1) - 1
     result["return"] = prices.Open.shift(-2) / prices.Open.shift(-1) - 1
     return result.replace([np.inf, -np.inf], np.nan).dropna()
 

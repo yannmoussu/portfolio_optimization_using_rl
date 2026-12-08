@@ -53,3 +53,19 @@ def test_extended_features_and_bins_do_not_use_future_data():
     _, second_bins = fit_market_states(other_training, second, StateSpace(price_bins=5))
     assert np.array_equal(first_bins.edges, second_bins.edges)
     assert (training.exit_date < pd.Timestamp("2014-01-01")).all()
+
+
+def test_policy_weights_are_observed_before_the_execution_open():
+    prices = prices_fixture()
+    dataset = allocation_dataset(prices).iloc[:100]
+    future_open = dataset.execution_date.iloc[10]
+    altered = prices.copy()
+    altered.loc[future_open, "Open"] *= 1.005
+    other_dataset = allocation_dataset(altered).loc[dataset.index]
+    policy = lambda row, weight: 0.6 if weight == 0 else 0.5 + 0.1 * weight
+    original = allocation_backtest(dataset, policy)
+    changed = allocation_backtest(other_dataset, policy)
+    assert np.allclose(original.target.iloc[:11], changed.target.iloc[:11], atol=1e-14)
+    assert np.allclose(
+        original.signal_weight.iloc[:11], changed.signal_weight.iloc[:11], atol=1e-14
+    )

@@ -43,6 +43,14 @@ def allocation_step(weight, target, market_return, costs, cash_return=0.0):
     return growth - 1, np.clip(next_weight, 0, 1), cost, trade
 
 
+def signal_step(weight, target, opening_gap, session_return, market_return, costs):
+    opening_weight = weight * (1 + opening_gap) / (1 + weight * opening_gap)
+    net, _, cost, trade = allocation_step(opening_weight, target, market_return, costs)
+    executed = (opening_weight + trade) / (1 - cost)
+    next_signal_weight = executed * (1 + session_return) / (1 + executed * session_return)
+    return net, np.clip(next_signal_weight, 0, 1), cost, trade
+
+
 def allocation_model(transitions, space, costs, gamma=0.99):
     outcomes = []
     unseen = []
@@ -56,8 +64,13 @@ def allocation_model(transitions, space, costs, gamma=0.99):
         returns = observations["return"].to_numpy()
         probabilities = np.full(len(observations), 1 / len(observations))
         for action in range(space.actions):
-            net, next_weight, _, _ = allocation_step(
-                q / space.inventory_cap, action / space.inventory_cap, returns, costs
+            net, next_weight, _, _ = signal_step(
+                q / space.inventory_cap,
+                action / space.inventory_cap,
+                observations.opening_gap.to_numpy(),
+                observations.session_return.to_numpy(),
+                returns,
+                costs,
             )
             next_q = np.rint(next_weight * space.inventory_cap).astype(int)
             successors = next_q * space.market_states + observations.next_market.to_numpy()
@@ -70,16 +83,22 @@ def allocation_backtest(transitions, policy, costs=None, initial_capital=10000):
     if transitions.empty or initial_capital <= 0:
         raise ValueError("Require nonempty transitions and positive starting capital")
     costs = costs or AllocationCosts()
-    equity, weight = float(initial_capital), 0.0
+    equity, cash, shares = float(initial_capital), float(initial_capital), 0.0
     rows = []
     previous_exit = None
     for decision_date, row in transitions.iterrows():
         if previous_exit is not None and row.execution_date != previous_exit:
             raise ValueError("Backtest transitions must form a continuous opening-price path")
-        target = float(policy(row, weight))
+        signal_weight = shares * row.signal_price / (cash + shares * row.signal_price)
+        target = float(policy(row, signal_weight))
+        start = cash + shares * row.execution_price
+        if not np.isclose(start, equity):
+            raise RuntimeError("Opening equity must equal the preceding valuation")
+        weight = shares * row.execution_price / start
         net, next_weight, cost, trade = allocation_step(weight, target, row["return"], costs)
-        start = equity
-        equity *= 1 + float(net)
+        shares = start * float(weight + trade) / row.execution_price
+        cash = start * (1 - float(cost)) - shares * row.execution_price
+        equity = cash + shares * row.exit_price
         executed_weight = float((weight + trade) / (1 - cost))
         rows.append(
             {
@@ -87,6 +106,7 @@ def allocation_backtest(transitions, policy, costs=None, initial_capital=10000):
                 "execution_date": row.execution_date,
                 "exit_date": row.exit_date,
                 "weight_before": weight,
+                "signal_weight": signal_weight,
                 "target": target,
                 "executed_weight": executed_weight,
                 "next_weight": float(next_weight),
@@ -100,7 +120,7 @@ def allocation_backtest(transitions, policy, costs=None, initial_capital=10000):
                 "market_return": row["return"],
             }
         )
-        weight, previous_exit = float(next_weight), row.exit_date
+        previous_exit = row.exit_date
     path = pd.DataFrame(rows).set_index("exit_date")
     if not np.allclose(initial_capital + path.net_pnl.cumsum(), path.equity):
         raise RuntimeError("Self-financing identity failed")
