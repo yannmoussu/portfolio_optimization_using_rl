@@ -1,0 +1,248 @@
+{
+  "purpose": "Inventory of all tested implementations consolidated on dev; inclusion is not model promotion",
+  "integration_date": "2026-12-09",
+  "development_branch": "dev",
+  "release_branch": "main",
+  "baseline_main_revision": "2501ecba42d01fca11a1ed6c062446ccc211b23e",
+  "branch_policy": {
+    "dev": "All tested methods, implementations, protocols, and historical outcomes",
+    "main": "Selected best solution and the final report at project finalization"
+  },
+  "source_branches": [
+    {
+      "branch": "experiment/normalized-allocation",
+      "revision": "3a61afd76f1adef9e80bda09703d97f33ebe4c64"
+    },
+    {
+      "branch": "experiment/double-dqn",
+      "revision": "f66ab50b91515193896ac41033add467c9fddb3b"
+    },
+    {
+      "branch": "experiment/pooled-dqn",
+      "revision": "b45b00b31f105fe845abeb72e3d8da954339aabe"
+    },
+    {
+      "branch": "feature/multiasset-environment",
+      "revision": "2501ecba42d01fca11a1ed6c062446ccc211b23e"
+    },
+    {
+      "branch": "experiment/multiasset-double-dqn",
+      "revision": "0aff5b76fcaefffd4c5885c93f756cd6595df245"
+    },
+    {
+      "branch": "experiment/multiasset-five-session",
+      "revision": "f8e2a3d1b7b3c707d5ff2b5cd60065dd052c68d6"
+    }
+  ],
+  "methods": [
+    {
+      "id": "inventory_td",
+      "variants": [
+        "q_learning",
+        "sarsa"
+      ],
+      "implementations": [
+        "portfolio_rl.learning:train"
+      ],
+      "commands": [
+        "portfolio-rl run"
+      ],
+      "results": [
+        "results/synthetic_summary.csv",
+        "results/historical_summary.csv"
+      ]
+    },
+    {
+      "id": "inventory_exact",
+      "variants": [
+        "value_iteration"
+      ],
+      "implementations": [
+        "portfolio_rl.mdp:value_iteration"
+      ],
+      "commands": [
+        "portfolio-rl run"
+      ],
+      "results": [
+        "results/synthetic_summary.csv"
+      ]
+    },
+    {
+      "id": "inventory_heuristics",
+      "variants": [
+        "buy_hold",
+        "cash",
+        "no_trade",
+        "threshold",
+        "vol_target"
+      ],
+      "implementations": [
+        "portfolio_rl.learning:heuristic_policies"
+      ],
+      "commands": [
+        "portfolio-rl run"
+      ],
+      "results": [
+        "results/historical_summary.csv"
+      ]
+    },
+    {
+      "id": "balanced_normalized_td",
+      "variants": [
+        "q_learning",
+        "sarsa"
+      ],
+      "implementations": [
+        "portfolio_rl.balanced:train_balanced",
+        "portfolio_rl.allocation:TabularAllocationPolicy"
+      ],
+      "protocols": [
+        "experiments/protocol_v2.json",
+        "experiments/protocol_v3.json"
+      ],
+      "commands": [
+        "make research-validate",
+        "make research-convergence"
+      ],
+      "results": [
+        "results/v2/synthetic_convergence.csv",
+        "results/v3/validation_summary.csv"
+      ]
+    },
+    {
+      "id": "normalized_exact",
+      "variants": [
+        "exact"
+      ],
+      "implementations": [
+        "portfolio_rl.allocation:allocation_model",
+        "portfolio_rl.mdp:value_iteration"
+      ],
+      "protocols": [
+        "experiments/protocol_v2.json",
+        "experiments/protocol_v3.json"
+      ],
+      "commands": [
+        "make research-validate"
+      ],
+      "results": [
+        "results/v3/validation_summary.csv"
+      ]
+    },
+    {
+      "id": "normalized_heuristics",
+      "variants": [
+        "buy_hold",
+        "cash",
+        "trend_200",
+        "vol_target"
+      ],
+      "implementations": [
+        "portfolio_rl.allocation:allocation_heuristics"
+      ],
+      "protocols": [
+        "experiments/protocol_v2.json",
+        "experiments/protocol_v3.json"
+      ],
+      "commands": [
+        "make research-validate"
+      ],
+      "results": [
+        "results/v3/validation_summary.csv"
+      ]
+    },
+    {
+      "id": "single_asset_double_dqn",
+      "variants": [
+        "double_dqn",
+        "long_double_dqn",
+        "pooled_double_dqn"
+      ],
+      "implementations": [
+        "portfolio_rl.deep:train_double_dqn",
+        "portfolio_rl.research:fit_policy"
+      ],
+      "protocols": [
+        "experiments/protocol_v2.json",
+        "experiments/protocol_v3.json"
+      ],
+      "commands": [
+        "make research-validate"
+      ],
+      "results": [
+        "results/v2/validation_summary.csv",
+        "results/v3/validation_summary.csv"
+      ]
+    },
+    {
+      "id": "multiasset_passive",
+      "variants": [
+        "SPY_buy_hold",
+        "QQQ_buy_hold",
+        "TLT_buy_hold",
+        "fixed_weight_portfolio"
+      ],
+      "implementations": [
+        "portfolio_rl.multiasset:passive_backtest"
+      ],
+      "commands": [
+        "make passive",
+        "make environment-check"
+      ],
+      "results": [
+        "results/passive_baseline/summary.csv",
+        "results/environment_validation/reference_checks.csv"
+      ]
+    },
+    {
+      "id": "multiasset_daily_double_dqn",
+      "variants": [
+        "individual_seeds",
+        "mean_q_ensemble"
+      ],
+      "implementations": [
+        "portfolio_rl.environment:MultiAssetEnvironment",
+        "portfolio_rl.multiasset_deep:train_policy",
+        "portfolio_rl.multiasset_deep:EnsemblePolicy"
+      ],
+      "protocols": [
+        "experiments/multiasset_double_dqn.json"
+      ],
+      "commands": [
+        "make multiasset-dqn"
+      ],
+      "results": [
+        "results/multiasset_dqn/summary.csv",
+        "results/multiasset_dqn/decision.json"
+      ]
+    },
+    {
+      "id": "multiasset_five_session",
+      "variants": [
+        "individual_seeds",
+        "mean_q_ensemble"
+      ],
+      "implementations": [
+        "portfolio_rl.multiasset_cadence:CadencedPolicy"
+      ],
+      "protocols": [
+        "experiments/multiasset_five_session.json"
+      ],
+      "commands": [
+        "make multiasset-five-session"
+      ],
+      "results": [
+        "results/multiasset_five_session/summary.csv",
+        "results/multiasset_five_session/decision.json"
+      ]
+    }
+  ],
+  "verification": {
+    "unit_tests_passed_with_deep_dependency": 63,
+    "implementation_and_result_files_preserved": true,
+    "passive_accounting_references_verified": 4,
+    "transitions_per_passive_reference": 1001,
+    "new_training_performed": false,
+    "historical_final_evaluation_reopened": false
+  }
+}
