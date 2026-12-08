@@ -77,6 +77,14 @@ def test_backtest_self_financing_costs_and_mark_to_market():
     constrained = backtest(transitions, policy, space, reward, initial_capital=150)
     assert constrained.inventory.tolist() == [1, 1]
     assert (constrained.cash >= 0).all()
+    risk_path = backtest(transitions, policy, space, Reward(risk=1), initial_capital=1000)
+    no_risk = backtest(transitions, policy, space, Reward(risk=0), initial_capital=1000)
+    assert np.array_equal(risk_path.equity, no_risk.equity)
+    assert np.all(risk_path.reward < no_risk.reward)
+    carrying = Reward(proportional=0, quadratic=0, risk=0, carrying=0.1)
+    funded = backtest(transitions, policy, space, carrying, initial_capital=205)
+    assert funded.inventory.tolist() == [1, 1]
+    assert (funded.cash >= 0).all()
 
 
 def test_bad_prices_and_modified_dataset_are_rejected(tmp_path):
