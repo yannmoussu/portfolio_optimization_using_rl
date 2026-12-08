@@ -3,7 +3,7 @@
 The default instrument is SPY, a liquid US equity ETF. Download the fixed period 2010-01-01 inclusive to 2026-01-01 exclusive with:
 
 ```sh
-uv run portfolio-rl download
+make download
 ```
 
 The command writes `spy_adjusted.csv` and a JSON provenance file containing the source, adjustment setting, retrieval timestamp, date range, observation count, and SHA-256 checksum. Input columns are `Date,Open,High,Low,Close,Volume`; column order is immaterial. All OHLC prices must share the same dividend and split adjustment convention.

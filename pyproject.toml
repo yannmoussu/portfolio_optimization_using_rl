@@ -16,6 +16,9 @@ portfolio-rl = "portfolio_rl.cli:main"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.uv]
+cache-keys = [{file = "pyproject.toml"}, {file = "README.md"}, {file = "src/**/*.py"}]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
