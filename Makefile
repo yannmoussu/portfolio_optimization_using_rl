@@ -1,4 +1,4 @@
-.PHONY: setup test download run smoke report passive environment-check multiasset-dqn
+.PHONY: setup test download run smoke report passive environment-check multiasset-dqn multiasset-five-session
 
 setup:
 	uv sync --locked --no-editable
@@ -22,6 +22,9 @@ environment-check:
 
 multiasset-dqn:
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_research
+
+multiasset-five-session:
+	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_cadence
 
 smoke:
 	uv run --no-editable portfolio-rl run --steps 100 --seeds 0 --output tmp/smoke
