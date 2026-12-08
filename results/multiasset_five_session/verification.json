@@ -1,0 +1,15 @@
+{
+  "unit_tests_passed": 53,
+  "candidate_paths_verified": 16,
+  "daily_controls_verified": 16,
+  "frozen_models_verified": 12,
+  "frozen_weights_match_original_fit_checksums": true,
+  "training_performed": false,
+  "all_source_and_protocol_checksums_match": true,
+  "passive_references_unchanged": true,
+  "intermediate_units_held_exactly": true,
+  "no_intermediate_execution_costs": true,
+  "self_financing_accounting_matches": true,
+  "maximum_reward_telescoping_error_bps": 9.76797309704125e-10,
+  "maximum_daily_control_equity_error_dollars": 5.093170329928398e-11
+}

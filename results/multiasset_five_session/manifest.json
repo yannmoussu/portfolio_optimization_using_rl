@@ -1,0 +1,179 @@
+{
+  "protocol_sha256": "520cd572c2c14fde82b3dc76c67cd587645f1dbf5b54c6d91b2caabaab1054a0",
+  "source_sha256": {
+    "data.py": "4be17f4ef58f55bdfddeb3a46c06b3ca5abb5c9ed99cbc3f34bfa69f26a23dda",
+    "environment.py": "0d1e5d9dbe392f544ba350de7b60e97aa2ed8d6bbcbdf52b3ce5ef2b59b6963a",
+    "multiasset.py": "51d6d80a406ada2040a9cb47fcd609e3721a247b4aa7a6a81d370f86eae63e06",
+    "multiasset_deep.py": "d91d716eaadf6f3d90a47c6fcc4e482b10d38bea687f72138d5f30ac6bb81ccf",
+    "multiasset_research.py": "498e6a0cc8fdf9461fae65e81ddb661338e5f986d135b53711b522e09bc53db0",
+    "multiasset_cadence.py": "18f9d99d3a0d9a77af0c3f313fce5b38b382bd09857893d76cebbef35e11c884"
+  },
+  "python_version": "3.13.9",
+  "torch_version": "2.15.0",
+  "numpy_version": "2.5.5",
+  "pandas_version": "3.1.2",
+  "experiment_id": "0ce915d95cbff5ca09f882c857ade9af050479a84b53cbd094e8d63fe1fce0f6",
+  "protocol": {
+    "assets": {
+      "SPY": "data/spy_extended.csv",
+      "QQQ": "data/qqq_extended.csv",
+      "TLT": "data/tlt_adjusted.csv"
+    },
+    "input_sha256": {
+      "SPY": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+      "QQQ": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+      "TLT": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c"
+    },
+    "data_end": "2025-12-31",
+    "initial_capital": 10000,
+    "benchmark": "SPY",
+    "lookback": 20,
+    "costs": {
+      "proportional": 0.0005,
+      "quadratic": 0.0001
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "windows": [
+      {
+        "name": "2012_2015",
+        "train_end": "2011-12-31",
+        "start": "2012-01-01",
+        "end": "2015-12-31"
+      },
+      {
+        "name": "2016_2018",
+        "train_end": "2015-12-31",
+        "start": "2016-01-01",
+        "end": "2018-12-31"
+      },
+      {
+        "name": "2019_2021",
+        "train_end": "2018-12-31",
+        "start": "2019-01-01",
+        "end": "2021-12-31"
+      },
+      {
+        "name": "2022_2025",
+        "train_end": "2021-12-31",
+        "start": "2022-01-01",
+        "end": "2025-12-31"
+      }
+    ],
+    "references": [
+      "SPY_buy_hold",
+      "QQQ_buy_hold",
+      "TLT_buy_hold",
+      "equal_weight_monthly",
+      "cash"
+    ],
+    "promotion": {
+      "primary_score": "Sum of ensemble net log wealth ratios against SPY across windows",
+      "require_positive_aggregate_excess_vs_spy": true,
+      "minimum_positive_windows_vs_spy": 3,
+      "require_each_seed_positive_aggregate_excess_vs_spy": true,
+      "require_ensemble_beats_each_passive_reference_in_aggregate": true,
+      "interpretation": "Development promotion screen only; passing it cannot establish independent future outperformance"
+    },
+    "evaluation_status": "All windows have already been inspected in earlier project research; none is an untouched final test",
+    "name": "multiasset_five_session_v1",
+    "registered_on": "2026-12-09",
+    "purpose": "One fixed five-session execution cadence around frozen daily Double DQN models",
+    "hypothesis": "Reducing opportunities to switch allocations lowers turnover and improves net growth relative to the daily DQN",
+    "policy_type": "Frozen Double DQN plus a deterministic execution heuristic; no new training",
+    "decision_interval_sessions": 5,
+    "cadence_rule": "Query the frozen policy at the first signal and every fifth signal thereafter; choose hold on all intervening signals; reset the counter at each evaluation window",
+    "observation_rule": "At permitted decisions use the current portfolio observation from this cadence strategy, not the daily strategy portfolio weights",
+    "baseline_revision": "0aff5b76fcaefffd4c5885c93f756cd6595df245",
+    "baseline_protocol": "experiments/multiasset_double_dqn.json",
+    "baseline_protocol_sha256": "0e79b4afee4a45037d82ff5e360b9c570dad8c2bdfebad234d451572364adebe",
+    "baseline_results": "results/multiasset_dqn",
+    "baseline_manifest_sha256": "4e63fb6a2b989b49293766520f49ff5991b2c67bc3fc2a7ad17905cc3def5d07",
+    "baseline_metrics_sha256": "62029264a08fca0f9b4269753c265510ad9adc9aab2f7e64a1d30eeba789ff62",
+    "frozen_models": [
+      {
+        "window": "2012_2015",
+        "seed": 0,
+        "path": "models/multiasset_daily_dqn/2012_2015_seed_0.pt",
+        "sha256": "292ac7f20a51d03785493e4d8126b22aa73f9abfe97973bfde04252b72721111"
+      },
+      {
+        "window": "2012_2015",
+        "seed": 1,
+        "path": "models/multiasset_daily_dqn/2012_2015_seed_1.pt",
+        "sha256": "bf723a3c0e0bfc6dbca5cae4830b69567b4bc340a7073af5e5f847ccd38c0b47"
+      },
+      {
+        "window": "2012_2015",
+        "seed": 2,
+        "path": "models/multiasset_daily_dqn/2012_2015_seed_2.pt",
+        "sha256": "5d4d234e5df1c0fe2dcf586dde8ffb0fe2b5a87d33d6e1977a66872dc154509b"
+      },
+      {
+        "window": "2016_2018",
+        "seed": 0,
+        "path": "models/multiasset_daily_dqn/2016_2018_seed_0.pt",
+        "sha256": "5f1d8a12ad45cad62b07878368d5ee1d767f47a7b598862fc7acb282f0921da4"
+      },
+      {
+        "window": "2016_2018",
+        "seed": 1,
+        "path": "models/multiasset_daily_dqn/2016_2018_seed_1.pt",
+        "sha256": "540b80c77288d3d16df978536b53dac2b2b3672d33455e7e5b1393975e3c59f7"
+      },
+      {
+        "window": "2016_2018",
+        "seed": 2,
+        "path": "models/multiasset_daily_dqn/2016_2018_seed_2.pt",
+        "sha256": "d61a65245746e7c8dcb07d22189d266d5b3f31af39895476095ebb6a80d76686"
+      },
+      {
+        "window": "2019_2021",
+        "seed": 0,
+        "path": "models/multiasset_daily_dqn/2019_2021_seed_0.pt",
+        "sha256": "c3f8a204de71e04d331b64528451f0e7d8b855bc39e15cc05778a12d80f3edbe"
+      },
+      {
+        "window": "2019_2021",
+        "seed": 1,
+        "path": "models/multiasset_daily_dqn/2019_2021_seed_1.pt",
+        "sha256": "f3d8f732b6b315e9441c970f7e6aae5450296bac734c33187b67100d6edd5ed6"
+      },
+      {
+        "window": "2019_2021",
+        "seed": 2,
+        "path": "models/multiasset_daily_dqn/2019_2021_seed_2.pt",
+        "sha256": "2b3edea06a7f54922198c383f717a926e877bbd1e8a7a6d1da8186b83da72042"
+      },
+      {
+        "window": "2022_2025",
+        "seed": 0,
+        "path": "models/multiasset_daily_dqn/2022_2025_seed_0.pt",
+        "sha256": "77324f06a7a05acfa116303d4ee000570f7d49dc56773240c9b5be9afa471863"
+      },
+      {
+        "window": "2022_2025",
+        "seed": 1,
+        "path": "models/multiasset_daily_dqn/2022_2025_seed_1.pt",
+        "sha256": "88d628dc33ec331cd15d9eddd41bece3e172463afc8d4bf9be4bb5ed214a65e1"
+      },
+      {
+        "window": "2022_2025",
+        "seed": 2,
+        "path": "models/multiasset_daily_dqn/2022_2025_seed_2.pt",
+        "sha256": "2442971779e5ac5711919d71ba32f0c99888fdd3cebca225122814bba5981c56"
+      }
+    ],
+    "control": "Reproduce every original daily seed and ensemble action path before evaluating the five-session counterpart",
+    "stopping_rule": "Evaluate this single fixed cadence once; retain all seeds and windows; do not choose another frequency or retrain in response to results",
+    "output": "results/multiasset_five_session"
+  },
+  "implementation_revision": "6c3b731163a70d143e2c62337066ba2d59b31511",
+  "started_at_utc": "2026-12-08T23:24:07.147954+00:00",
+  "training_performed": false,
+  "risk_valuation": "Close-to-close within each window; terminal mark at final open",
+  "aggregation": "Sum of window log growth; windows reset independently to cash, not a continuous live portfolio"
+}
