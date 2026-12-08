@@ -1,0 +1,122 @@
+{
+  "protocol_sha256": "0e79b4afee4a45037d82ff5e360b9c570dad8c2bdfebad234d451572364adebe",
+  "source_sha256": {
+    "data.py": "4be17f4ef58f55bdfddeb3a46c06b3ca5abb5c9ed99cbc3f34bfa69f26a23dda",
+    "environment.py": "0d1e5d9dbe392f544ba350de7b60e97aa2ed8d6bbcbdf52b3ce5ef2b59b6963a",
+    "multiasset.py": "51d6d80a406ada2040a9cb47fcd609e3721a247b4aa7a6a81d370f86eae63e06",
+    "multiasset_deep.py": "d91d716eaadf6f3d90a47c6fcc4e482b10d38bea687f72138d5f30ac6bb81ccf",
+    "multiasset_research.py": "498e6a0cc8fdf9461fae65e81ddb661338e5f986d135b53711b522e09bc53db0"
+  },
+  "input_sha256": {
+    "SPY": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+    "QQQ": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+    "TLT": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c"
+  },
+  "python_version": "3.13.9",
+  "torch_version": "2.15.0",
+  "numpy_version": "2.5.5",
+  "pandas_version": "3.1.2",
+  "experiment_id": "3ce33022a277ba598cd8f7219e3aecc19d766b4cc2763354864d4c0a7c20ac7b",
+  "started_at_utc": "2026-12-08T23:14:11.504083+00:00",
+  "implementation_revision": "0f82eb36ac33eb18bba79546cfeda321af57fc19",
+  "protocol": {
+    "name": "multiasset_double_dqn_v1",
+    "registered_on": "2026-12-09",
+    "purpose": "One fixed multi-asset Double DQN candidate; chronological development evaluation only",
+    "evaluation_status": "All windows have already been inspected in earlier project research; none is an untouched final test",
+    "assets": {
+      "SPY": "data/spy_extended.csv",
+      "QQQ": "data/qqq_extended.csv",
+      "TLT": "data/tlt_adjusted.csv"
+    },
+    "input_sha256": {
+      "SPY": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+      "QQQ": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+      "TLT": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c"
+    },
+    "data_end": "2025-12-31",
+    "initial_capital": 10000,
+    "benchmark": "SPY",
+    "lookback": 20,
+    "costs": {
+      "proportional": 0.0005,
+      "quadratic": 0.0001
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "training": {
+      "hidden": [
+        64,
+        64
+      ],
+      "updates": 6000,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "gamma": 0.99,
+      "batch_size": 256,
+      "gradient_clip": 10.0,
+      "target_update_interval": 100,
+      "replay_capacity": 50000,
+      "learning_starts": 1024,
+      "train_interval": 4,
+      "episode_sessions": 252,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_decay_fraction": 0.8,
+      "device": "cpu",
+      "threads": 1
+    },
+    "normalization": "Fit market feature mean and standard deviation on training signal dates only, clip standardized values to [-10, 10], map portfolio weights to [-1, 1]",
+    "training_sampling": "Uniform random contiguous 252-transition episodes within the expanding training panel, reset to cash; epsilon-greedy actions and uniform replay; no evaluation transitions",
+    "ensemble": "Arithmetic mean of the three seed Q-value vectors at the current portfolio observation, followed by argmax; ties use the first action; no seed selection",
+    "windows": [
+      {
+        "name": "2012_2015",
+        "train_end": "2011-12-31",
+        "start": "2012-01-01",
+        "end": "2015-12-31"
+      },
+      {
+        "name": "2016_2018",
+        "train_end": "2015-12-31",
+        "start": "2016-01-01",
+        "end": "2018-12-31"
+      },
+      {
+        "name": "2019_2021",
+        "train_end": "2018-12-31",
+        "start": "2019-01-01",
+        "end": "2021-12-31"
+      },
+      {
+        "name": "2022_2025",
+        "train_end": "2021-12-31",
+        "start": "2022-01-01",
+        "end": "2025-12-31"
+      }
+    ],
+    "references": [
+      "SPY_buy_hold",
+      "QQQ_buy_hold",
+      "TLT_buy_hold",
+      "equal_weight_monthly",
+      "cash"
+    ],
+    "promotion": {
+      "primary_score": "Sum of ensemble net log wealth ratios against SPY across windows",
+      "require_positive_aggregate_excess_vs_spy": true,
+      "minimum_positive_windows_vs_spy": 3,
+      "require_each_seed_positive_aggregate_excess_vs_spy": true,
+      "require_ensemble_beats_each_passive_reference_in_aggregate": true,
+      "interpretation": "Development promotion screen only; passing it cannot establish independent future outperformance"
+    },
+    "stopping_rule": "Run this candidate once with the registered settings, record all seeds and folds, and do not adjust parameters in response to these results",
+    "output": "results/multiasset_dqn"
+  },
+  "checkpoints": "Local only under tmp/multiasset_dqn; state hashes recorded per fit",
+  "risk_valuation": "Close-to-close within each window; terminal mark at final open",
+  "aggregation": "Sum of window log growth; windows reset independently to cash, not a continuous live portfolio"
+}

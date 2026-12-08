@@ -1,0 +1,13 @@
+{
+  "recorded_paths": 36,
+  "completed_fits": 12,
+  "unit_tests_passed": 45,
+  "input_and_source_checksums_match": true,
+  "checkpoint_checksums_match": true,
+  "training_dates_precede_evaluation": true,
+  "self_financing_accounting_matches": true,
+  "previous_passive_terminal_returns_and_costs_match": true,
+  "maximum_reward_telescoping_error_bps": 1.5612044990120921e-09,
+  "readme_changed": false,
+  "report_tracked": false
+}
