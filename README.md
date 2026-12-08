@@ -13,10 +13,11 @@ uv sync --locked --no-editable
 make test
 make download
 make run
-make report
 ```
 
-`make run` performs 350,000 interactions per learner, reward variant, and seed, for seeds 0, 1, and 2. It writes results to `results/`. `make report` regenerates LaTeX tables from those results and compiles `report/report.pdf`. The saved report and numerical results can be inspected without downloading data or retraining.
+`make run` performs 350,000 interactions per learner, reward variant, and seed, for seeds 0, 1, and 2. It writes results to `results/`. The saved numerical results can be inspected without downloading data or retraining.
+
+The English LaTeX report is being prepared locally and will be added to Git only after the MVP is finalized. With that local source present, `make report` regenerates its tables and compiles the PDF. The report directory is currently excluded from Git.
 
 The wheel installation avoids relying on editable-package path hooks. Source changes trigger a rebuild automatically through the configured uv cache keys.
 
@@ -64,7 +65,7 @@ The learned policies also remain below the exact synthetic optimum and the price
 - `src/portfolio_rl/plots.py`: policy maps, training diagnostics, equity, and drawdown figures.
 - `src/portfolio_rl/reporting.py`: tables and numerical report macros generated from saved outputs.
 - `tests/`: stochastic-model, learning, causality, data-integrity, and accounting checks.
-- `report/report.tex` and `report/report.pdf`: English source and compiled report.
+- `report/`: local English LaTeX draft and PDF, deliberately excluded from Git until finalization.
 - `results/run_manifest.json`: all settings, data checksum, source, split dates, seeds, and implementation revision.
 - `results/models.npz`: action-value tables and selected greedy policies, readable with `numpy.load`.
 - `results/*metrics.csv`, `*summary.csv`: individual seed results and aggregates.
