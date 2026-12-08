@@ -62,7 +62,10 @@ def test_policy_weights_are_observed_before_the_execution_open():
     altered = prices.copy()
     altered.loc[future_open, "Open"] *= 1.005
     other_dataset = allocation_dataset(altered).loc[dataset.index]
-    policy = lambda row, weight: 0.6 if weight == 0 else 0.5 + 0.1 * weight
+
+    def policy(row, weight):
+        return 0.6 if weight == 0 else 0.5 + 0.1 * weight
+
     original = allocation_backtest(dataset, policy)
     changed = allocation_backtest(other_dataset, policy)
     assert np.allclose(original.target.iloc[:11], changed.target.iloc[:11], atol=1e-14)
