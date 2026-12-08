@@ -14,11 +14,16 @@ def backtest(transitions, policy, space, reward, initial_capital=10000.0):
         if not 0 <= requested <= space.inventory_cap:
             raise ValueError("Policy action outside inventory bounds")
         action = requested
-        while action > inventory:
+        while action >= 0:
             delta = action - inventory
-            if delta * price + reward.cost(delta, price) <= cash:
+            required_cash = (
+                delta * price + reward.cost(delta, price) + reward.carrying * action * price
+            )
+            if required_cash <= cash + 1e-10:
                 break
             action -= 1
+        if action < 0:
+            raise ValueError("No feasible inventory after execution costs")
         delta = action - inventory
         cost = float(reward.cost(delta, price))
         carry = float(reward.carrying * action * price)
