@@ -8,11 +8,6 @@ __pycache__/
 /build/
 /dist/
 /tmp/
-/report/*.aux
-/report/*.log
-/report/*.out
-/report/*.toc
-/report/*.fls
-/report/*.fdb_latexmk
+/report/
 /data/*.csv
 /data/*.json
