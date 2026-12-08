@@ -106,6 +106,7 @@ def setup_window(dataset, start, end, protocol):
 
 def validate(protocol_path, data_path, output, families=None):
     started = time.perf_counter()
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     protocol = json.loads(Path(protocol_path).read_text())
     families = families or protocol["candidate_families"]
     if not set(families) <= set(protocol["candidate_families"]):
@@ -120,7 +121,6 @@ def validate(protocol_path, data_path, output, families=None):
         raise ValueError("Output belongs to a different dataset or protocol")
     write_json(identity_path, identity)
     dataset = allocation_dataset(load_prices(data_path))
-    family_paths = []
     windows = []
     for fold, (start, end) in enumerate(protocol["validation_windows"]):
         training, evaluation, space, costs, model, metadata = setup_window(
@@ -129,7 +129,6 @@ def validate(protocol_path, data_path, output, families=None):
         windows.append({"fold": fold, **metadata})
         for family in families:
             result_path = output / f"validation_fold{fold}_{family}.json"
-            family_paths.append(result_path)
             if result_path.exists():
                 continue
             stochastic = family in {"q_learning", "sarsa", "double_dqn"}
@@ -185,7 +184,6 @@ def validate(protocol_path, data_path, output, families=None):
             summary.excess_log_return * 252 / summary.observations
         )
     summary.sort_values("log_return", ascending=False).to_csv(output / "validation_summary.csv")
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     write_json(
         output / "validation_run.json",
         {
@@ -208,8 +206,8 @@ def finalize(protocol_path, data_path, output):
     if json.loads((output / "identity.json").read_text()) != identity:
         raise ValueError("Validation provenance mismatch")
     selection_path = output / "selection.json"
-    if selection_path.exists():
-        raise ValueError("Holdout has already been opened; keep the frozen result")
+    if (output / "holdout_metrics.csv").exists():
+        raise ValueError("Holdout has already been evaluated; keep the frozen result")
     summary = pd.read_csv(output / "validation_summary.csv", index_col="family")
     if set(summary.index) != set(protocol["candidate_families"]):
         raise ValueError("Complete every registered family before opening the holdout")
@@ -219,16 +217,16 @@ def finalize(protocol_path, data_path, output):
         "log_return", ascending=False, kind="stable"
     )
     winner = str(ranking.index[0])
-    write_json(
-        selection_path,
-        {
-            "winner": winner,
-            "criterion": protocol["selection_rule"],
-            "validation_excess_log_return": float(ranking.iloc[0].excess_log_return),
-            "holdout_used_for_selection": False,
-            **identity,
-        },
-    )
+    selection = {
+        "winner": winner,
+        "criterion": protocol["selection_rule"],
+        "validation_excess_log_return": float(ranking.iloc[0].excess_log_return),
+        "holdout_used_for_selection": False,
+        **identity,
+    }
+    if selection_path.exists() and json.loads(selection_path.read_text()) != selection:
+        raise ValueError("The previously frozen selection cannot be changed")
+    write_json(selection_path, selection)
     print(f"Frozen winner before holdout evaluation: {winner}", flush=True)
     dataset = allocation_dataset(load_prices(data_path))
     training, evaluation, space, costs, model, metadata = setup_window(
