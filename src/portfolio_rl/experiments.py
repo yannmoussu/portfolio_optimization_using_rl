@@ -243,7 +243,7 @@ def historical_experiment(data_path, output, config, seeds):
         "selection_rule": "Highest mean validation Sharpe across fixed training seeds",
         "candidate_count": 6,
         "initial_capital_usd": 10000,
-        "execution": "Close signal, next adjusted open execution, following adjusted open valuation",
+        "execution": "Close signal; next adjusted open execution; following open valuation",
         "terminal_inventory": "Marked to market; not liquidated",
     }, snapshots
 
