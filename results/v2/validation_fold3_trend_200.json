@@ -1,0 +1,18 @@
+[
+  {
+    "fold": 3,
+    "family": "trend_200",
+    "seed": -1,
+    "net_pnl": 3064.7275206643426,
+    "total_return": 0.3064727520664343,
+    "log_return": 0.26733095009050367,
+    "annual_return": 0.09371953845135761,
+    "sharpe": 0.9197659249360082,
+    "max_drawdown": -0.12998622348104583,
+    "costs": 92.8624336875927,
+    "turnover": 11.996402518021688,
+    "mean_exposure": 0.8843085106382979,
+    "observations": 752,
+    "elapsed_seconds": 0
+  }
+]

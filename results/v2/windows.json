@@ -1,0 +1,126 @@
+[
+  {
+    "fold": 0,
+    "unseen_market_states": [
+      24,
+      25
+    ],
+    "price_edges": [
+      -0.015097578076271321,
+      0.0008526571585926869,
+      0.011757994591276777,
+      0.024286266084335484
+    ],
+    "volatility_threshold": 0.010179608901354834,
+    "training_first_decision": "1994-01-03",
+    "training_last_exit": "2003-12-31",
+    "training_observations": 2517,
+    "evaluation_first_decision": "2004-01-02",
+    "evaluation_last_exit": "2007-12-31",
+    "optimal_training_model_J": 91.63956200049023
+  },
+  {
+    "fold": 1,
+    "unseen_market_states": [
+      1,
+      25
+    ],
+    "price_edges": [
+      -0.015920789415722236,
+      -0.0009598994831936346,
+      0.009919260862478557,
+      0.0206537586731967
+    ],
+    "volatility_threshold": 0.009733020320193289,
+    "training_first_decision": "1998-01-02",
+    "training_last_exit": "2007-12-31",
+    "training_observations": 2512,
+    "evaluation_first_decision": "2008-01-02",
+    "evaluation_last_exit": "2011-12-30",
+    "optimal_training_model_J": 156.20977268149701
+  },
+  {
+    "fold": 2,
+    "unseen_market_states": [
+      1,
+      19,
+      24,
+      25
+    ],
+    "price_edges": [
+      -0.016769786113366943,
+      -0.00016802921489829007,
+      0.01089585589359112,
+      0.020606962108192003
+    ],
+    "volatility_threshold": 0.009529313028228842,
+    "training_first_decision": "2002-01-02",
+    "training_last_exit": "2011-12-30",
+    "training_observations": 2517,
+    "evaluation_first_decision": "2012-01-03",
+    "evaluation_last_exit": "2015-12-31",
+    "optimal_training_model_J": 163.04722391963463
+  },
+  {
+    "fold": 3,
+    "unseen_market_states": [
+      18,
+      24
+    ],
+    "price_edges": [
+      -0.013330991824203142,
+      0.002541527861812833,
+      0.01162030821791662,
+      0.020763677479010357
+    ],
+    "volatility_threshold": 0.008629615826431491,
+    "training_first_decision": "2006-01-03",
+    "training_last_exit": "2015-12-31",
+    "training_observations": 2515,
+    "evaluation_first_decision": "2016-01-04",
+    "evaluation_last_exit": "2018-12-31",
+    "optimal_training_model_J": 92.15075755304069
+  },
+  {
+    "fold": 4,
+    "unseen_market_states": [
+      18,
+      24
+    ],
+    "price_edges": [
+      -0.009164951752122463,
+      0.0039065103075556,
+      0.01186301986303695,
+      0.02110093122613961
+    ],
+    "volatility_threshold": 0.007578497335376355,
+    "training_first_decision": "2009-01-02",
+    "training_last_exit": "2018-12-31",
+    "training_observations": 2514,
+    "evaluation_first_decision": "2019-01-02",
+    "evaluation_last_exit": "2021-12-31",
+    "optimal_training_model_J": 44.918892369462604
+  },
+  {
+    "fold": 5,
+    "unseen_market_states": [
+      18,
+      19,
+      24,
+      25
+    ],
+    "price_edges": [
+      -0.006930718460407403,
+      0.00504860688940707,
+      0.012452507684074243,
+      0.020443810885528
+    ],
+    "volatility_threshold": 0.006916065411623111,
+    "training_first_decision": "2012-01-03",
+    "training_last_exit": "2021-12-31",
+    "training_observations": 2515,
+    "evaluation_first_decision": "2022-01-03",
+    "evaluation_last_exit": "2025-12-31",
+    "optimal_training_model_J": 39.126574665097955
+  }
+]

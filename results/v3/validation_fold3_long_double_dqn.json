@@ -1,0 +1,86 @@
+[
+  {
+    "fold": 3,
+    "family": "long_double_dqn",
+    "seed": 0,
+    "net_pnl": 1710.7397772635431,
+    "total_return": 0.17107397772635435,
+    "log_return": 0.15792125745049712,
+    "annual_return": 0.05434573840161572,
+    "sharpe": 0.5437192177404981,
+    "max_drawdown": -0.14721701852143854,
+    "costs": 624.455860394278,
+    "turnover": 98.20052830096122,
+    "mean_exposure": 0.7526844950758541,
+    "observations": 752,
+    "elapsed_seconds": 7.194295499997679,
+    "parameters": 5318,
+    "replay_transitions": 90540,
+    "device": "cpu",
+    "final_training_loss": 47.482975006103516,
+    "training_rows_by_asset": {
+      "SPY": 2515
+    }
+  },
+  {
+    "fold": 3,
+    "family": "long_double_dqn",
+    "seed": 1,
+    "net_pnl": 1951.2000104409035,
+    "total_return": 0.19512000104409033,
+    "log_return": 0.17824659962555284,
+    "annual_return": 0.06155155949347546,
+    "sharpe": 0.614652024966996,
+    "max_drawdown": -0.12388468399766828,
+    "costs": 814.4983907361589,
+    "turnover": 127.40919094349705,
+    "mean_exposure": 0.6056212061691393,
+    "observations": 752,
+    "elapsed_seconds": 7.013459000008879,
+    "parameters": 5318,
+    "replay_transitions": 90540,
+    "device": "cpu",
+    "final_training_loss": 55.520050048828125,
+    "training_rows_by_asset": {
+      "SPY": 2515
+    }
+  },
+  {
+    "fold": 3,
+    "family": "long_double_dqn",
+    "seed": 2,
+    "net_pnl": 842.2752139440363,
+    "total_return": 0.0842275213944037,
+    "log_return": 0.08086777157875054,
+    "annual_return": 0.02746983206167286,
+    "sharpe": 0.30557435512019515,
+    "max_drawdown": -0.14740854605929854,
+    "costs": 827.8534666131583,
+    "turnover": 133.40378125700852,
+    "mean_exposure": 0.5920402555265981,
+    "observations": 752,
+    "elapsed_seconds": 6.739703208004357,
+    "parameters": 5318,
+    "replay_transitions": 90540,
+    "device": "cpu",
+    "final_training_loss": 46.10121154785156,
+    "training_rows_by_asset": {
+      "SPY": 2515
+    }
+  },
+  {
+    "fold": 3,
+    "family": "long_double_dqn",
+    "seed": -2,
+    "net_pnl": 1935.1991302498882,
+    "total_return": 0.19351991302498872,
+    "log_return": 0.17690685121976452,
+    "annual_return": 0.061075074140162,
+    "sharpe": 0.5976327393994616,
+    "max_drawdown": -0.1554299091130532,
+    "costs": 729.518745617655,
+    "turnover": 113.00339346029303,
+    "mean_exposure": 0.6720960921653722,
+    "observations": 752
+  }
+]

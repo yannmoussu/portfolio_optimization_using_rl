@@ -1,0 +1,18 @@
+[
+  {
+    "fold": 4,
+    "family": "cash",
+    "seed": -1,
+    "net_pnl": 0.0,
+    "total_return": 0.0,
+    "log_return": 0.0,
+    "annual_return": 0.0,
+    "sharpe": 0.0,
+    "max_drawdown": 0.0,
+    "costs": 0.0,
+    "turnover": 0.0,
+    "mean_exposure": 0.0,
+    "observations": 755,
+    "elapsed_seconds": 0
+  }
+]

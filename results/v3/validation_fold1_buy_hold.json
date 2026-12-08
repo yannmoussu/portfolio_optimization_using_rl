@@ -1,0 +1,18 @@
+[
+  {
+    "fold": 1,
+    "family": "buy_hold",
+    "seed": -1,
+    "net_pnl": -519.9737550540267,
+    "total_return": -0.05199737550540262,
+    "log_return": -0.05339800827673077,
+    "annual_return": -0.013273873471392306,
+    "sharpe": 0.0919358734451869,
+    "max_drawdown": -0.5200895141067859,
+    "costs": 5.995803297188539,
+    "turnover": 0.9994004196702811,
+    "mean_exposure": 1.0,
+    "observations": 1007,
+    "elapsed_seconds": 0
+  }
+]

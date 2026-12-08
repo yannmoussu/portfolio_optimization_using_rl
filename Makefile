@@ -1,4 +1,5 @@
-.PHONY: setup test download run smoke report passive environment-check multiasset-dqn multiasset-five-session
+.PHONY: setup test test-deep download run smoke report passive environment-check \
+	multiasset-dqn multiasset-five-session research-validate research-convergence
 
 setup:
 	uv sync --locked --no-editable
@@ -7,6 +8,17 @@ test:
 	uv run --no-editable ruff check src tests scripts
 	uv run --no-editable ruff format --check src tests scripts
 	uv run --no-editable pytest -q
+
+test-deep:
+	uv run --extra deep --no-editable ruff check src tests scripts
+	uv run --extra deep --no-editable ruff format --check src tests scripts
+	uv run --extra deep --no-editable pytest -q
+
+research-validate:
+	uv run --extra deep --no-editable python -m portfolio_rl.research validate --protocol experiments/protocol_v3.json --output results/v3
+
+research-convergence:
+	uv run --no-editable python -m portfolio_rl.research convergence
 
 download:
 	uv run --no-editable portfolio-rl download

@@ -1,0 +1,92 @@
+[
+  {
+    "fold": 2,
+    "family": "pooled_double_dqn",
+    "seed": 0,
+    "net_pnl": 4890.561284634503,
+    "total_return": 0.48905612846345026,
+    "log_return": 0.398142448400048,
+    "annual_return": 0.10509595502193902,
+    "sharpe": 0.9319573334621563,
+    "max_drawdown": -0.11937559005029985,
+    "costs": 458.18992158053527,
+    "turnover": 59.78639968107129,
+    "mean_exposure": 0.8860860605517777,
+    "observations": 1004,
+    "elapsed_seconds": 1.9175894169893581,
+    "parameters": 5318,
+    "replay_transitions": 271836,
+    "device": "cpu",
+    "final_training_loss": 52.27802276611328,
+    "training_rows_by_asset": {
+      "SPY": 2517,
+      "QQQ": 2517,
+      "IWM": 2517
+    }
+  },
+  {
+    "fold": 2,
+    "family": "pooled_double_dqn",
+    "seed": 1,
+    "net_pnl": 5110.253017016392,
+    "total_return": 0.5110253017016393,
+    "log_return": 0.4127884281548005,
+    "annual_return": 0.10916585505912724,
+    "sharpe": 0.9695141908812263,
+    "max_drawdown": -0.10482923226467633,
+    "costs": 421.7879931347004,
+    "turnover": 56.558945654213076,
+    "mean_exposure": 0.8859062197992414,
+    "observations": 1004,
+    "elapsed_seconds": 1.8787610419967677,
+    "parameters": 5318,
+    "replay_transitions": 271836,
+    "device": "cpu",
+    "final_training_loss": 47.17436218261719,
+    "training_rows_by_asset": {
+      "SPY": 2517,
+      "QQQ": 2517,
+      "IWM": 2517
+    }
+  },
+  {
+    "fold": 2,
+    "family": "pooled_double_dqn",
+    "seed": 2,
+    "net_pnl": 5415.820055290313,
+    "total_return": 0.5415820055290312,
+    "log_return": 0.43280916545585646,
+    "annual_return": 0.11475358020893611,
+    "sharpe": 1.0374179541082054,
+    "max_drawdown": -0.08735865350086935,
+    "costs": 552.1894620981086,
+    "turnover": 72.40122856219517,
+    "mean_exposure": 0.829898061893113,
+    "observations": 1004,
+    "elapsed_seconds": 1.957016707994626,
+    "parameters": 5318,
+    "replay_transitions": 271836,
+    "device": "cpu",
+    "final_training_loss": 61.603736877441406,
+    "training_rows_by_asset": {
+      "SPY": 2517,
+      "QQQ": 2517,
+      "IWM": 2517
+    }
+  },
+  {
+    "fold": 2,
+    "family": "pooled_double_dqn",
+    "seed": -2,
+    "net_pnl": 4787.64729744937,
+    "total_return": 0.4787647297449369,
+    "log_return": 0.39120709720417124,
+    "annual_return": 0.10317393754685034,
+    "sharpe": 0.9155407856794439,
+    "max_drawdown": -0.12178577264481671,
+    "costs": 406.2998000959989,
+    "turnover": 54.15636563988372,
+    "mean_exposure": 0.8812902019709634,
+    "observations": 1004
+  }
+]

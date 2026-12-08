@@ -1,0 +1,19 @@
+[
+  {
+    "fold": 3,
+    "family": "exact",
+    "seed": -1,
+    "net_pnl": 1825.3919900036253,
+    "total_return": 0.18253919900036264,
+    "log_return": 0.16766399009487534,
+    "annual_return": 0.057793646477437566,
+    "sharpe": 0.5261142340455165,
+    "max_drawdown": -0.2351959153880837,
+    "costs": 406.73681350204185,
+    "turnover": 57.37835018206155,
+    "mean_exposure": 0.9295258773087933,
+    "observations": 752,
+    "elapsed_seconds": 0.023382416999083944,
+    "training_model_J": 92.15075755304069
+  }
+]

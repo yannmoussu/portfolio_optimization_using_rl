@@ -1,0 +1,121 @@
+{
+  "objective": "Maximize compounded net portfolio return relative to fully invested SPY buy-and-hold",
+  "registered_on": "2026-12-08",
+  "legacy_results": "2022-2025 has already been observed and is development data, not a fresh holdout",
+  "data": {
+    "ticker": "SPY",
+    "start": "1993-01-01",
+    "end_exclusive": "2026-12-08",
+    "auto_adjust": true
+  },
+  "features": [
+    "momentum_5",
+    "momentum_20",
+    "momentum_60",
+    "momentum_120",
+    "relative_20",
+    "relative_200",
+    "volatility_20",
+    "volatility_60",
+    "drawdown_60",
+    "volume_ratio_20"
+  ],
+  "allocations": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "one_way_cost_bps": 5,
+  "quadratic_cost_fraction": 0.0001,
+  "cash_return": 0.0,
+  "initial_capital": 10000,
+  "execution": "Close signal, next adjusted open execution, following adjusted open valuation",
+  "reward": "Net log wealth return less the market log return, in basis points; no risk penalty",
+  "training_window_years": 10,
+  "validation_windows": [
+    [
+      "2004-01-01",
+      "2007-12-31"
+    ],
+    [
+      "2008-01-01",
+      "2011-12-31"
+    ],
+    [
+      "2012-01-01",
+      "2015-12-31"
+    ],
+    [
+      "2016-01-01",
+      "2018-12-31"
+    ],
+    [
+      "2019-01-01",
+      "2021-12-31"
+    ],
+    [
+      "2022-01-01",
+      "2025-12-31"
+    ]
+  ],
+  "holdout": [
+    "2026-01-01",
+    "2026-12-07"
+  ],
+  "candidate_families": [
+    "buy_hold",
+    "cash",
+    "trend_200",
+    "vol_target",
+    "exact",
+    "q_learning",
+    "sarsa",
+    "double_dqn"
+  ],
+  "selection_rule": "Deploy the median-action ensemble of the three fixed seeds for stochastic families; rank summed validation net log return; include buy-and-hold as fallback; no holdout-based reselection",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "tabular": {
+    "price_bins": 5,
+    "gamma": 0.99,
+    "steps": 1000000,
+    "learning_exponent": 0.6,
+    "balanced_sampling": true,
+    "epsilon_start": 0.8,
+    "epsilon_end": 0.01,
+    "epsilon_decay_fraction": 0.8,
+    "batch_size": 128,
+    "initialization": "zeros"
+  },
+  "dqn": {
+    "hidden": [
+      64,
+      64
+    ],
+    "updates": 6000,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gamma": 0.99,
+    "target_update_interval": 100,
+    "gradient_clip": 10,
+    "double_q": true
+  },
+  "rebalance_band": 0.05,
+  "robustness": {
+    "one_way_cost_bps": [
+      0,
+      5,
+      10,
+      20
+    ],
+    "additional_candidates_after_holdout": 0
+  },
+  "scope": "Long-only single-asset allocation; no leverage, shorting, or new paid data"
+}
