@@ -1,85 +1,93 @@
 # Portfolio Optimization Using Reinforcement Learning
 
-A reproducible Python MVP for daily allocation to one asset. It compares Q-learning and SARSA with exact value iteration, passive allocation, price thresholds, and volatility targeting. The implementation uses NumPy and SciPy, without an RL framework.
+A reproducible research MVP for portfolio allocation using tabular and deep reinforcement learning. The objective is to beat fully invested SPY buy-and-hold in compounded net return, with transaction costs, no leverage, and no short selling. The current multi-asset universe is SPY, QQQ, TLT, and cash.
 
-A first multi-asset extension adds a fixed-weight passive backtest for SPY, QQQ, and TLT. It verifies capital allocation, monthly rebalancing, and transaction costs before extending the agents. See [the passive baseline workflow](data/passive_baseline.md).
+## Current checkpoint
 
-## Run the project
+At the close of the 9 December 2026 session, all tested implementations are available on `main`, and the complete suite passes 63 tests with the optional PyTorch dependency. No RL candidate has passed its full registered promotion screen.
 
-Requirements: Python 3.13 or later, [uv](https://docs.astral.sh/uv/), and a LaTeX distribution with `latexmk` and `pdflatex` to rebuild the report.
+The first multi-asset Double DQN ensemble earns 36.07% net over the 2022–2025 development window. Applying a fixed five-session execution cadence to the same frozen networks increases that return to 47.42%, compared with 51.49% for SPY and 57.89% for QQQ. Recorded ensemble fees fall from approximately $378 to $193 on a $10,000 starting account. This cadence is an explicit execution heuristic around the learned policy.
 
-From this directory:
+Across four chronological development windows, the five-session ensemble beats SPY in three windows and has +1.27% annualized relative wealth growth against SPY. It still trails QQQ in aggregate and fails the passive-reference promotion gate. These are already-observed development results, not independent evidence of future outperformance. The 2026 period used by the earlier single-asset research has also already been evaluated.
+
+The initial five-unit inventory experiment remains available as the v1 reference. Its partly invested benchmark and cost units differ from the later capital-weight experiments, so its dollar profits should not be compared directly with the multi-asset returns.
+
+## Setup and checks
+
+Use Python 3.13 or later and [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv sync --locked --no-editable
-make test
+uv sync --locked --extra deep --no-editable
+make test-deep
+```
+
+PyTorch is optional. `uv sync --locked --no-editable` and `make test` support the non-neural implementation; neural tests are skipped when PyTorch is unavailable. The wheel installation avoids editable-package path hooks, and source changes trigger a rebuild through the uv cache settings.
+
+Saved CSV results can be inspected without downloading data or training. See the [method catalog](experiments/catalog.json) for implementations, protocols, commands, results, and archived source revisions.
+
+## Experiment workflows
+
+The [research guide](experiments/README.md) distinguishes the original inventory experiment, normalized SPY allocation, and multi-asset experiments.
+
+For the original inventory experiment:
+
+```sh
 make download
-make run
+uv run --no-editable portfolio-rl run --data data/spy_adjusted.csv --steps 350000 --seeds 0 1 2 --output tmp/inventory-rerun
 ```
 
-`make run` performs 350,000 interactions per learner, reward variant, and seed, for seeds 0, 1, and 2. It writes results to `results/`. The saved numerical results can be inspected without downloading data or retraining.
+The download creates the original 2010–2025 SPY dataset. The run command writes to a separate directory so recorded results remain intact. A small end-to-end execution check is available through `make smoke`; its training budget does not produce meaningful policies.
 
-The English LaTeX report is being prepared locally and will be added to Git only after the MVP is finalized. With that local source present, `make report` regenerates its tables and compiles the PDF. The report directory is currently excluded from Git.
-
-The wheel installation avoids relying on editable-package path hooks. Source changes trigger a rebuild automatically through the configured uv cache keys.
-
-For a quick end-to-end check after downloading prices:
+For passive multi-asset references and the causal environment, follow the [data workflow](data/passive_baseline.md), then use:
 
 ```sh
-make smoke
+make environment-check
 ```
 
-For an offline synthetic experiment or a custom training budget:
+This checks four passive references over 1,001 transitions each using the recorded input data and execution conventions.
+
+For the registered multi-asset comparisons:
 
 ```sh
-uv run --no-editable portfolio-rl synthetic --steps 350000 --seeds 0 1 2 --output tmp/synthetic
-uv run --no-editable portfolio-rl run --data data/spy_adjusted.csv --steps 10000 --seeds 0 --output tmp/custom
+make multiasset-dqn
+make multiasset-five-session
 ```
 
-Use a separate output directory for exploratory runs so the reported experiment stays intact. The small smoke budget verifies execution; it does not produce meaningful learned policies.
+These commands require the exact local inputs recorded in their manifests. Completed matching runs display their saved decisions. The five-session comparison includes twelve frozen daily DQN checkpoints and requires no new training. Changed protocol, source, model, or input checksums are rejected rather than silently replacing incompatible results. A separate research run needs a protocol copy with its own output path and an honest description of reused evaluation periods.
 
-## What the MVP implements
+## Methods and files
 
-- A 360-state inventory MDP with six target-inventory actions, volatility regimes, momentum, explicit costs, and two reward variants.
-- Exact value iteration and policy evaluation, discounted occupancy, stationary diagnostics, and a measurement of rounding and boundary artifacts.
-- Q-learning and SARSA with identical learning and exploration schedules, reproducible seeds, state-action coverage, and saved action-value tables.
-- Sixteen years of adjusted daily SPY OHLCV observations, causal trailing indicators, and discretization fitted on training only.
-- An empirical simulator calibrated from joint next-state/return observations in the training sample, with an explicit training-only fallback for unseen states.
-- Chronological training through 2018, validation in 2019-2021, and held-out testing in 2022-2025. Split-crossing transitions are excluded.
-- Close signals executed at the next adjusted opening price, opening-to-opening P&L, self-financing cash accounting, and inventory marked to market at the end.
-- Reward selection using mean validation Sharpe, evaluation of every retained seed, frozen-policy cost sensitivity, and calendar-year results.
+- `mdp.py`, `learning.py`, `backtest.py`, and `experiments.py`: inventory Q-learning, SARSA, exact value iteration, heuristic policies, and v1 evaluation.
+- `allocation.py`, `balanced.py`, `features.py`, and `research.py`: capital-weight allocation, balanced TD learning, causal multi-horizon features, and chronological research protocols.
+- `deep.py`: standard, longer-training, and pooled-data single-asset Double DQN, with variants configured by the research driver.
+- `multiasset.py` and `environment.py`: aligned price panels, self-financing allocation, passive references, and a 19-observation, six-action multi-asset environment.
+- `multiasset_deep.py` and `multiasset_research.py`: seeded online Double DQN training, replay, train-only normalization, and mean-Q ensemble evaluation.
+- `multiasset_cadence.py`: the fixed five-session execution wrapper and paired comparison with the frozen daily models.
+- `experiments/`: registered protocols and the method catalog.
+- `results/`: initial results, normalized-allocation validation, passive references, and multi-asset comparisons, with all retained seeds and failed promotion decisions.
+- `models/multiasset_daily_dqn/`: the twelve frozen checkpoints used by the cadence comparison.
+- `tests/`: model, learning, causality, provenance, checkpoint, and accounting checks.
 
-R2 is marked-to-market P&L less proportional and quadratic trading costs. R3 additionally penalizes inventory variance. Risk penalties affect the learning objective, not cash profit. No code comments or docstrings are included.
+Python modules are under `src/portfolio_rl/`. Code contains no comments or docstrings.
 
-## Recorded findings
+## Git workflow
 
-The three-seed experiment does not demonstrate profitable RL trading. On the 2022-2025 test sample, mean net P&L is approximately -$67 for Q-learning and -$236 for SARSA, compared with +$1,159 for buy and hold. The calibrated exact policy earns approximately +$896. These are results on a $10,000 account with a five-unit inventory cap; the passive benchmark is not fully invested.
+`main` is the single permanent branch and contains tested code and recorded research outcomes. Work proceeds on one short-lived `experiment/`, `feature/`, or `chore/` branch at a time, starting from `main`. Completed changes are tested, merged, and their work branches removed. Meaningful experiment checkpoints are retained with tags.
 
-The learned policies also remain below the exact synthetic optimum and the price-threshold heuristic. The report discusses incomplete learning, transaction costs, boundary-induced synthetic mean reversion, and the difference between training at a fixed reference price and replaying actual historical prices. Results are reported without changing the model after observing the test.
+The former `dev` and method branches have been archived under `archive/` tags. Their exact revisions are listed in the [catalog](experiments/catalog.json). Software integration and strategy selection are separate: keeping an unsuccessful method reproducible does not activate it as the trading policy. The final strategy still needs an explicit, evidence-backed selection.
 
-## Files
+## Data, accounting, and limitations
 
-- `src/portfolio_rl/mdp.py`: inventory state space, rewards, sparse MDP, exact solver, grid diagnostics.
-- `src/portfolio_rl/learning.py`: TD algorithms, baselines, occupancy-weighted policy diagnostics.
-- `src/portfolio_rl/data.py`: data validation, provenance, causal features, splits, empirical calibration.
-- `src/portfolio_rl/backtest.py`: cash, execution, P&L, and risk metrics.
-- `src/portfolio_rl/multiasset.py`: passive multi-asset accounting, calendar alignment, rebalancing, and comparison to SPY buy-and-hold.
-- `src/portfolio_rl/experiments.py`: fixed candidate set, seed comparisons, selection, sensitivity studies.
-- `src/portfolio_rl/plots.py`: policy maps, training diagnostics, equity, and drawdown figures.
-- `src/portfolio_rl/reporting.py`: tables and numerical report macros generated from saved outputs.
-- `tests/`: stochastic-model, learning, causality, data-integrity, and accounting checks.
-- `report/`: local English LaTeX draft and PDF, deliberately excluded from Git until finalization.
-- `results/run_manifest.json`: all settings, data checksum, source, split dates, seeds, and implementation revision.
-- `results/models.npz`: action-value tables and selected greedy policies, readable with `numpy.load`.
-- `results/*metrics.csv`, `*summary.csv`: individual seed results and aggregates.
-- `results/backtest_*.csv`: complete daily portfolio accounting for retained policies.
+See [data/README.md](data/README.md) for dataset scope and provenance. Downloaded adjusted OHLCV files and their JSON sidecars remain local and ignored by Git. Reuse the recorded files for identical comparisons: a fresh provider download can revise historical adjustment factors.
 
-The detailed CSVs include conditional rewards by regime and momentum, inventory and trading statistics, annualized return and volatility, zero-risk-free Sharpe, drawdown, daily 95% loss VaR/ES, turnover, gross/net profit, and the learning reward. Synthetic confidence intervals describe variability across three training seeds, not uncertainty about future markets. Curves and annual subperiod/cost tables use the fixed first seed; aggregate tables use all three.
+Decisions use information available at the signal close and execute at the following adjusted open. In the multi-asset environment, interior rewards use the next close and the terminal mark uses the final opening shared with the passive reference. Multi-asset costs are five basis points of traded notional plus a quadratic coefficient of 0.0001 on squared trade fractions. Both legs are charged when switching assets. Cash earns zero, and adjusted fractional units are a total-return proxy rather than a reconstruction of actual share lots and dividend cash flows.
 
-## Data and limitations
+Chronological splits and train-only transformations prevent direct future-price leakage. Repeated training does not create independent market observations. Three seeds measure training variability on the same history, and already-inspected windows cannot become new untouched tests.
 
-See [data/README.md](data/README.md) for source and adjustment conventions. The downloader uses [yfinance's adjusted OHLC setting](https://ranaroussi.github.io/yfinance/reference/api/yfinance.download.html). Downloaded CSVs and their provenance sidecars remain local and are ignored by Git. Reuse the local file for identical reruns: a new download can revise historical adjustment factors. The default download command does not substitute synthetic prices when the provider fails.
+## Local report
 
-The original single-asset costs are assumptions: five basis points one way plus $0.01 times squared inventory change. The passive multi-asset extension uses costs expressed as fractions of equity, documented in its workflow. Cash earns zero. Adjusted units are a total-return proxy, rather than actual share lots and dividend cash flows. The simulator is a stationary tabular approximation with limited state coverage. The agents on `main` remain single-asset; deep RL and walk-forward experiments are kept on their experiment branches. The larger reference MDP is not implemented.
+The English LaTeX report, authored by Yann MOUSSU, is updated after each completed step. At this checkpoint it has 24 pages covering the construction, unsuccessful methods, implementation checks, results, and workflow changes. Its sources, evidence snapshots, and PDF remain local under the ignored `report/` directory until project finalization.
 
-The confidential project brief stays local under `docs/`, which remains ignored by Git.
+With the local source and a LaTeX distribution providing `latexmk` and `pdflatex`, use `make report` to regenerate the original tables and compile the document. Additional research tables and figures are maintained with the local report helpers.
+
+The confidential project brief remains local under the ignored `docs/` directory. Local Markdown work notes are kept under the ignored `tmp/notes/` directory. README updates are made at the declared end of a work session.

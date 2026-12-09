@@ -1,43 +1,69 @@
-# Net-return research protocol
+# Research protocols and recorded outcomes
 
-The second experiment targets compounded net return above a fully invested SPY buy-and-hold position. Both strategies start with $10,000, use adjusted units, pay the same execution costs, and receive zero cash interest. There is no leverage or short selling. The old five-unit benchmark remains available as the v1 baseline and is not mixed with v2 results.
+The project targets compounded net return above fully invested SPY buy-and-hold, with transaction costs and without leverage or short selling. The [method catalog](catalog.json) is the index of implementations, commands, result files, source revisions, and archive tags.
 
-`protocol_v2.json` was committed before model validation. It fixes eight candidate families, three training seeds, six chronological validation windows, ten years of training before each window, costs, feature definitions, learning budgets, and the final evaluation period. The 2022-2025 period was already observed during v1 and is explicitly development data. The 2026 period is opened only after the winning family has been saved to `selection.json`.
+## Experiment generations
 
-The deployed policy for each stochastic family is the median action of its three fixed seeds. Selection ranks that deployed ensemble's compounded net growth across the validation windows. Individual seeds are also reported. Buy-and-hold is a candidate and the fallback if no alternative improves the registered validation criterion. A validation winner is not guaranteed to beat buy-and-hold in the final evaluation.
+The original inventory experiment uses Q-learning, SARSA, exact value iteration, and heuristic references. It has a five-unit inventory cap, a partly invested benchmark, and per-unit cost assumptions. Its outputs are directly under `results/`; these accounting units differ from the later capital-weight experiments.
 
-## Allocation and causality
+`protocol_v2.json` registers eight normalized SPY-plus-cash candidate families with six chronological validation windows and three seeds. `protocol_v3.json` adds longer-training and pooled-data Double DQN after inspecting the first validation. The compatible earlier fold results are reused. The traded portfolio remains SPY and cash; QQQ and IWM provide auxiliary training histories for the pooled variant.
 
-The state uses the portfolio's stock weight at the signal close. Orders specify a target allocation for the following open. Opening prices are used for execution and accounting, and are not supplied to the decision policy. A regression test changes a future execution open and verifies that all earlier requested targets and signal weights remain identical.
+`multiasset_double_dqn.json` registers one multi-asset candidate with SPY, QQQ, TLT, and cash, using four expanding-window evaluations and three seeds. `multiasset_five_session.json` reuses its twelve frozen networks and applies one fixed execution cadence. No alternative cadence or new training is selected from that comparison.
 
-Execution solves transaction costs against post-cost equity. A five-percentage-point rebalancing band avoids trades that only correct small allocation drift. Next states use the next signal close, rather than the following opening price. The tabular model rounds those next signal weights to its allocation grid; Double DQN uses their continuous values. Both methods use the same return and execution equations.
+All these implementations are now on `main`. Former work branches are preserved through the archive tags recorded in the catalog.
 
-Rewards are net portfolio log returns minus market log returns, scaled to basis points. The benchmark subtraction does not change action rankings for an exogenous market return. No inventory-variance penalty is included because the primary objective is net growth. Selection itself uses realized validation wealth, including entry costs.
+## Accounting and observations
 
-## Learning methods
+Capital-weight experiments start from $10,000 and use adjusted units, five basis points of proportional trading costs, a quadratic coefficient of 0.0001 on squared trade fractions, and zero cash yield. Opening prices are used for execution and accounting after a close-based decision. Features, current portfolio weights, fitted normalizers, and replay samples respect their training and signal-time boundaries.
 
-Balanced tabular training visits every state-action pair in randomized sweeps. Learning rates decrease with the number of visits. SARSA samples its next behavior action; Q-learning uses the greedy next value. The exact model is evaluated independently as a diagnostic, not used to initialize the learners.
+Normalized single-asset allocation uses ten market features and a five-percentage-point rebalancing band. Its tabular model rounds next signal weights to its allocation grid; Double DQN uses continuous weights. The multi-asset environment has fifteen market features and four current portfolio weights, with hold, cash, individual-ETF, and equal-weight actions.
 
-The optional Double DQN has two 64-unit hidden layers and 5,318 parameters. It uses train-only standardized causal features, a counterfactual experience-replay buffer, an independent target network, online-network action selection, Huber loss, gradient clipping, and fixed training budgets. Counterfactual trades are legitimate here because the price-taking model assumes that small orders do not change subsequent prices. Only training dates enter replay. The recorded CPU is the default; `PORTFOLIO_RL_DEVICE=cuda` enables an available CUDA device for a separately identified run.
+The net-growth reward is portfolio log growth minus SPY benchmark log growth, in basis points. It contains no variance penalty. The original v1 R3 reward retains its separate risk penalty and is not interpreted as cash profit.
+
+## Learning and ensembles
+
+Balanced tabular training visits state-action pairs through randomized sweeps with visit-count-based learning rates. SARSA uses a behavior continuation action; Q-learning uses a greedy continuation. The exact model is evaluated independently.
+
+Single-asset Double DQN uses two 64-unit hidden layers and 5,318 parameters. It trains from counterfactual replay priced with training-only observations under the price-taking assumption. Standard and pooled variants use 6,000 gradient updates; the longer variant uses 24,000. The deployed stochastic-family policy takes the median allocation of three fixed seeds.
+
+Multi-asset Double DQN uses two 64-unit hidden layers and 5,830 parameters, with 6,000 updates per seed and window. It collects epsilon-greedy experience from random contiguous training episodes and uses uniform replay with terminal masking. Its ensemble averages the three Q-value vectors at its own current observation and chooses argmax. The five-session wrapper queries this policy at signals 0, 5, 10, and so on, holding units in between. This is a declared execution heuristic around networks trained for daily control.
+
+Individual seeds are retained in every comparison. The mean-Q ensemble does not average portfolio returns and can underperform every constituent; no best seed is substituted after evaluation.
 
 ## Commands
 
+Install the optional neural dependency and check the complete implementation:
+
 ```sh
-uv run --no-editable portfolio-rl download --start 1993-01-01 --end 2026-12-08 --output data/spy_extended.csv
 uv sync --locked --extra deep --no-editable
-uv run --extra deep --no-editable python -m portfolio_rl.research convergence
-uv run --extra deep --no-editable python -m portfolio_rl.research validate
-uv run --extra deep --no-editable python -m portfolio_rl.research finalize
+make test-deep
 ```
 
-Validation writes per-fold records incrementally, allowing interrupted runs to resume. Outputs are tied to the protocol and data checksums. Finalization refuses incomplete comparisons or changes to a previously frozen winner, and refuses to rerun an already evaluated final period. Reproducing the final period should use a separate output directory and the same frozen selection, rather than choosing a new model from its results.
+Registered normalized research entry points are:
 
-## Free data sources
+```sh
+uv run --extra deep --no-editable python -m portfolio_rl.research --help
+make research-validate
+make research-convergence
+```
 
-- [Yahoo Finance SPY history](https://finance.yahoo.com/quote/SPY/history/), accessed with [yfinance](https://ranaroussi.github.io/yfinance/reference/api/yfinance.download.html): the current adjusted daily history has been extended from 2010 back to 1993. Downloaded data and provenance sidecars remain local; result manifests store their checksums.
-- [Stooq historical downloads](https://stooq.com/q/d/?s=spy.us): a second source of daily OHLC histories. Access may require browser verification. Check the dividend/split adjustment convention and reconcile overlapping dates before using it as a replacement source.
-- [FRED DTB3](https://fred.stlouisfed.org/series/DTB3): daily three-month Treasury bill discount-rate observations. This could support a cash-yield extension, but an annual discount quote is not itself a daily total return. Use publication lags or [ALFRED vintages](https://alfred.stlouisfed.org/) when incorporating macroeconomic observations into historical decisions.
+`research-validate` uses `protocol_v3.json` and `results/v3`. The convergence target uses the original synthetic control diagnostic. Validation records are incremental and tied to protocol and data checksums.
 
-More interactions resample the available history; they do not create additional independent market observations. Broader assets or intraday data should be a separately registered experiment rather than a response to an unfavorable final evaluation.
+Multi-asset entry points are:
 
-Reference for the neural implementation: [PyTorch DQN tutorial](https://docs.pytorch.org/tutorials/intermediate/reinforcement_q_learning) and [Double Q-learning paper](https://arxiv.org/abs/1509.06461).
+```sh
+make multiasset-dqn
+make multiasset-five-session
+```
+
+Matching completed multi-asset runs display the saved promotion decision. Their checksum guards reject incompatible source, protocol, data, or model revisions. Frozen cadence checkpoints are included in `models/multiasset_daily_dqn/`. Use a copied protocol with a separate output directory for an explicitly identified rerun; it remains an evaluation of previously seen periods.
+
+## Interpretation and evaluation status
+
+The single-asset stochastic families are ranked by the deployed ensemble's summed validation net log growth, with buy-and-hold included as a fallback. The selected pooled DQN subsequently failed its recorded 2026 comparison against SPY. That period is already observed, and its original frozen selection must not be changed. The finalization interface remains available for the original one-time protocol; rerunning the same period cannot produce an independent new test.
+
+The multi-asset promotion screen requires positive aggregate excess against SPY, at least three winning windows, positive aggregate excess for every seed, and aggregate growth above every passive reference. The daily ensemble fails all four gates. The five-session ensemble passes the first three but remains behind QQQ, so it is ineligible for promotion under the registered screen.
+
+All historical evaluation windows used so far have been inspected. In particular, 2022–2025 was already observed during v1. Later reuse is development evidence, not a fresh holdout. Three training seeds are not independent samples of future markets.
+
+The locally maintained report contains the detailed numerical history and failure analysis. No learned strategy is presented as having demonstrated robust independent outperformance of the passive references.
