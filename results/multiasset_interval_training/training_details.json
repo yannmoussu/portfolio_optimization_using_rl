@@ -1,0 +1,470 @@
+[
+  {
+    "window": "2012_2015",
+    "seed": 0,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 168.2984161376953,
+    "chosen_action_counts": {
+      "hold": 1015,
+      "cash": 665,
+      "SPY": 829,
+      "QQQ": 1295,
+      "TLT": 772,
+      "equal_weight": 488
+    },
+    "daily_action_counts": {
+      "hold": 20974,
+      "cash": 665,
+      "SPY": 829,
+      "QQQ": 1295,
+      "TLT": 772,
+      "equal_weight": 488
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2011-12-30",
+    "normalization_last_signal": "2011-12-28",
+    "elapsed_seconds": 3.0579321250006615,
+    "device": "cpu",
+    "checkpoint_sha256": "85486d2bcfe05ee7d1ea1ba536452383718da786d33592e6149975dcb6aa1374"
+  },
+  {
+    "window": "2012_2015",
+    "seed": 1,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 169.4783935546875,
+    "chosen_action_counts": {
+      "hold": 1058,
+      "cash": 592,
+      "SPY": 504,
+      "QQQ": 1149,
+      "TLT": 1008,
+      "equal_weight": 753
+    },
+    "daily_action_counts": {
+      "hold": 21017,
+      "cash": 592,
+      "SPY": 504,
+      "QQQ": 1149,
+      "TLT": 1008,
+      "equal_weight": 753
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2011-12-30",
+    "normalization_last_signal": "2011-12-28",
+    "elapsed_seconds": 2.4977511249999225,
+    "device": "cpu",
+    "checkpoint_sha256": "be21056d85fbec1c63b67568a0784ef780ac448dd9c9f7ae634418ad1b50214c"
+  },
+  {
+    "window": "2012_2015",
+    "seed": 2,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 123.45628356933594,
+    "chosen_action_counts": {
+      "hold": 760,
+      "cash": 554,
+      "SPY": 1106,
+      "QQQ": 1259,
+      "TLT": 810,
+      "equal_weight": 575
+    },
+    "daily_action_counts": {
+      "hold": 20719,
+      "cash": 554,
+      "SPY": 1106,
+      "QQQ": 1259,
+      "TLT": 810,
+      "equal_weight": 575
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2011-12-30",
+    "normalization_last_signal": "2011-12-28",
+    "elapsed_seconds": 2.485049082999467,
+    "device": "cpu",
+    "checkpoint_sha256": "ec467b9e9409e9da7dccb58585b860d19100cdb09502f5b9ec5735691d60bc06"
+  },
+  {
+    "window": "2016_2018",
+    "seed": 0,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 108.92869567871094,
+    "chosen_action_counts": {
+      "hold": 921,
+      "cash": 746,
+      "SPY": 1050,
+      "QQQ": 1314,
+      "TLT": 506,
+      "equal_weight": 527
+    },
+    "daily_action_counts": {
+      "hold": 20880,
+      "cash": 746,
+      "SPY": 1050,
+      "QQQ": 1314,
+      "TLT": 506,
+      "equal_weight": 527
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2015-12-31",
+    "normalization_last_signal": "2015-12-29",
+    "elapsed_seconds": 2.513514957998268,
+    "device": "cpu",
+    "checkpoint_sha256": "121515fcac340b4967b8be6fb59cafaaef4af6eb5e85ab350195d8009cf9a54f"
+  },
+  {
+    "window": "2016_2018",
+    "seed": 1,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 207.1232452392578,
+    "chosen_action_counts": {
+      "hold": 1176,
+      "cash": 530,
+      "SPY": 804,
+      "QQQ": 1626,
+      "TLT": 409,
+      "equal_weight": 519
+    },
+    "daily_action_counts": {
+      "hold": 21135,
+      "cash": 530,
+      "SPY": 804,
+      "QQQ": 1626,
+      "TLT": 409,
+      "equal_weight": 519
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2015-12-31",
+    "normalization_last_signal": "2015-12-29",
+    "elapsed_seconds": 2.4870313329993223,
+    "device": "cpu",
+    "checkpoint_sha256": "b3adba32002ae7751a9307f1d84f89308578ae3bdfc3dc9b818ec32099a57f5d"
+  },
+  {
+    "window": "2016_2018",
+    "seed": 2,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 100.05692291259766,
+    "chosen_action_counts": {
+      "hold": 935,
+      "cash": 683,
+      "SPY": 1092,
+      "QQQ": 1174,
+      "TLT": 691,
+      "equal_weight": 489
+    },
+    "daily_action_counts": {
+      "hold": 20894,
+      "cash": 683,
+      "SPY": 1092,
+      "QQQ": 1174,
+      "TLT": 691,
+      "equal_weight": 489
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2015-12-31",
+    "normalization_last_signal": "2015-12-29",
+    "elapsed_seconds": 2.51670195800034,
+    "device": "cpu",
+    "checkpoint_sha256": "086c6ea3b4485610905bb7f844cf5504756a7eabc0ccceb7967a2ce74f97593b"
+  },
+  {
+    "window": "2019_2021",
+    "seed": 0,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 110.55255889892578,
+    "chosen_action_counts": {
+      "hold": 1107,
+      "cash": 620,
+      "SPY": 849,
+      "QQQ": 1252,
+      "TLT": 659,
+      "equal_weight": 577
+    },
+    "daily_action_counts": {
+      "hold": 21066,
+      "cash": 620,
+      "SPY": 849,
+      "QQQ": 1252,
+      "TLT": 659,
+      "equal_weight": 577
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2018-12-31",
+    "normalization_last_signal": "2018-12-27",
+    "elapsed_seconds": 2.523199832998216,
+    "device": "cpu",
+    "checkpoint_sha256": "18d012ac8a420a5de1b51d0e1b316b0eadd9f9852e357a58ed9b86fe1e831830"
+  },
+  {
+    "window": "2019_2021",
+    "seed": 1,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 127.63419342041016,
+    "chosen_action_counts": {
+      "hold": 966,
+      "cash": 404,
+      "SPY": 698,
+      "QQQ": 1524,
+      "TLT": 956,
+      "equal_weight": 516
+    },
+    "daily_action_counts": {
+      "hold": 20925,
+      "cash": 404,
+      "SPY": 698,
+      "QQQ": 1524,
+      "TLT": 956,
+      "equal_weight": 516
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2018-12-31",
+    "normalization_last_signal": "2018-12-27",
+    "elapsed_seconds": 2.5046609999990324,
+    "device": "cpu",
+    "checkpoint_sha256": "c4d918a44c5116dcaa6611db6478bd92254d7dc52c7b7dc0cc3458f59c0041d0"
+  },
+  {
+    "window": "2019_2021",
+    "seed": 2,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 128.54966735839844,
+    "chosen_action_counts": {
+      "hold": 1031,
+      "cash": 537,
+      "SPY": 1049,
+      "QQQ": 1341,
+      "TLT": 715,
+      "equal_weight": 391
+    },
+    "daily_action_counts": {
+      "hold": 20990,
+      "cash": 537,
+      "SPY": 1049,
+      "QQQ": 1341,
+      "TLT": 715,
+      "equal_weight": 391
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2018-12-31",
+    "normalization_last_signal": "2018-12-27",
+    "elapsed_seconds": 2.5302655839986983,
+    "device": "cpu",
+    "checkpoint_sha256": "2e6cbcfbf16026db97a47d3a73dc032cbcac505a03cb58bd1f79000a082eb24c"
+  },
+  {
+    "window": "2022_2025",
+    "seed": 0,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 112.31279754638672,
+    "chosen_action_counts": {
+      "hold": 1092,
+      "cash": 529,
+      "SPY": 673,
+      "QQQ": 1699,
+      "TLT": 642,
+      "equal_weight": 429
+    },
+    "daily_action_counts": {
+      "hold": 21051,
+      "cash": 529,
+      "SPY": 673,
+      "QQQ": 1699,
+      "TLT": 642,
+      "equal_weight": 429
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2021-12-31",
+    "normalization_last_signal": "2021-12-29",
+    "elapsed_seconds": 2.527904624999792,
+    "device": "cpu",
+    "checkpoint_sha256": "c5ab9b6b79efd0aee1fa34ee5140fa04dd93f8312cc3f7d955ef1bf38c80fd4d"
+  },
+  {
+    "window": "2022_2025",
+    "seed": 1,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 116.3248291015625,
+    "chosen_action_counts": {
+      "hold": 1350,
+      "cash": 413,
+      "SPY": 715,
+      "QQQ": 1331,
+      "TLT": 583,
+      "equal_weight": 672
+    },
+    "daily_action_counts": {
+      "hold": 21309,
+      "cash": 413,
+      "SPY": 715,
+      "QQQ": 1331,
+      "TLT": 583,
+      "equal_weight": 672
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2021-12-31",
+    "normalization_last_signal": "2021-12-29",
+    "elapsed_seconds": 2.524342290998902,
+    "device": "cpu",
+    "checkpoint_sha256": "0c7f2346809af06995393265fda6522b8b5f90ba02663516628bada61c478fc6"
+  },
+  {
+    "window": "2022_2025",
+    "seed": 2,
+    "updates": 6000,
+    "market_sessions_target": 25020,
+    "market_sessions": 25023,
+    "decision_transitions": 5064,
+    "episodes_started": 100,
+    "training_control_interval": 5,
+    "daily_gamma": 0.99,
+    "parameters": 5830,
+    "final_huber_loss": 132.1885223388672,
+    "chosen_action_counts": {
+      "hold": 1467,
+      "cash": 383,
+      "SPY": 611,
+      "QQQ": 1575,
+      "TLT": 620,
+      "equal_weight": 408
+    },
+    "daily_action_counts": {
+      "hold": 21426,
+      "cash": 383,
+      "SPY": 611,
+      "QQQ": 1575,
+      "TLT": 620,
+      "equal_weight": 408
+    },
+    "duration_counts": {
+      "2": 99,
+      "5": 4965
+    },
+    "training_first_date": "2002-07-30",
+    "training_last_date": "2021-12-31",
+    "normalization_last_signal": "2021-12-29",
+    "elapsed_seconds": 2.487784790999285,
+    "device": "cpu",
+    "checkpoint_sha256": "39c6bb2dc48a3b7a4082c0cc4fffbbc221ff7d52a1d5d9d2bdbc87bb819a2fe2"
+  }
+]

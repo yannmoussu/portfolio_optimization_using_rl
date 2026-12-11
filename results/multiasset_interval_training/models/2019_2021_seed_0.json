@@ -1,0 +1,38 @@
+{
+  "seed": 0,
+  "updates": 6000,
+  "market_sessions_target": 25020,
+  "market_sessions": 25023,
+  "decision_transitions": 5064,
+  "episodes_started": 100,
+  "training_control_interval": 5,
+  "daily_gamma": 0.99,
+  "parameters": 5830,
+  "final_huber_loss": 110.55255889892578,
+  "chosen_action_counts": {
+    "hold": 1107,
+    "cash": 620,
+    "SPY": 849,
+    "QQQ": 1252,
+    "TLT": 659,
+    "equal_weight": 577
+  },
+  "daily_action_counts": {
+    "hold": 21066,
+    "cash": 620,
+    "SPY": 849,
+    "QQQ": 1252,
+    "TLT": 659,
+    "equal_weight": 577
+  },
+  "duration_counts": {
+    "2": 99,
+    "5": 4965
+  },
+  "training_first_date": "2002-07-30",
+  "training_last_date": "2018-12-31",
+  "normalization_last_signal": "2018-12-27",
+  "elapsed_seconds": 2.523199832998216,
+  "device": "cpu",
+  "checkpoint_sha256": "18d012ac8a420a5de1b51d0e1b316b0eadd9f9852e357a58ed9b86fe1e831830"
+}

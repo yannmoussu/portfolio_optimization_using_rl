@@ -1,0 +1,28 @@
+{
+  "unit_tests_passed": 92,
+  "new_training_runs_verified": 12,
+  "new_seed_and_ensemble_paths_verified": 16,
+  "baseline_controls_verified": 16,
+  "frozen_baseline_models_verified": 12,
+  "all_source_protocol_input_and_checkpoint_checksums_match": true,
+  "training_and_normalization_end_before_evaluation": true,
+  "updates_per_fit": 6000,
+  "market_sessions_target_per_fit": 25020,
+  "market_sessions_per_fit": 25023,
+  "decision_transitions_per_fit": 5064,
+  "duration_counts_per_fit": {
+    "2": 99,
+    "5": 4965
+  },
+  "intermediate_units_held_exactly": true,
+  "baseline_passive_reference_metrics_unchanged": true,
+  "self_financing_accounting_matches": true,
+  "maximum_self_financing_error_dollars": 1.0186340659856796e-10,
+  "maximum_cost_reconstruction_error_dollars": 7.070433127864817e-11,
+  "maximum_reward_telescoping_error_bps": 1.5916157281026244e-09,
+  "maximum_metric_reconstruction_error": 2.1733512767241336e-09,
+  "maximum_control_equity_error_dollars": 5.093170329928398e-11,
+  "readme_and_local_final_evaluation_unchanged": true,
+  "training_performed": true,
+  "retained_candidate": false
+}
