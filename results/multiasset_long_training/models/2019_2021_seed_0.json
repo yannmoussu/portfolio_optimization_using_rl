@@ -1,0 +1,39 @@
+{
+  "seed": 0,
+  "updates": 30000,
+  "interactions": 121020,
+  "episodes_started": 481,
+  "parameters": 5830,
+  "final_huber_loss": 65.7758560180664,
+  "action_counts": {
+    "hold": 36743,
+    "cash": 8593,
+    "SPY": 20131,
+    "QQQ": 41835,
+    "TLT": 8997,
+    "equal_weight": 4721
+  },
+  "training_first_date": "2002-07-30",
+  "training_last_date": "2018-12-31",
+  "normalization_last_signal": "2018-12-27",
+  "elapsed_seconds": 15.996682625001995,
+  "device": "cpu",
+  "baseline_updates": 6000,
+  "exploration_horizon_interactions": 25020,
+  "reference_prefix_verified": true,
+  "reference_prefix_interactions": 25020,
+  "reference_checkpoint_sha256": "c3f8a204de71e04d331b64528451f0e7d8b855bc39e15cc05778a12d80f3edbe",
+  "prefix_maximum_parameter_difference": 0.0,
+  "probe_observations": 640,
+  "probe_updates": [
+    6000,
+    12000,
+    18000,
+    24000,
+    30000
+  ],
+  "final_probe_changed_action_fraction": 0.3296875,
+  "probe_summary_sha256": "3f8d12dcfb94bb02c728da7d92a3b1a4bdc4b7a394b1338c9ce68a7e21774bd5",
+  "probe_values_sha256": "6a94d293132a3f4cc0f077bba41909f5d48652d9c55c530ff880c5c3dc983e58",
+  "checkpoint_sha256": "b20186349836a8428a64bf5dc86c3856534423e9fa5f161c2a0a31b5f90d51e3"
+}

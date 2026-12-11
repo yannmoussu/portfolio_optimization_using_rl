@@ -283,10 +283,36 @@
       ],
       "implementation_revision": "8f6ae8e",
       "checkpoint_tag": "archive/experiment/multiasset-reward-scaling"
+    },
+    {
+      "id": "multiasset_long_training",
+      "variants": [
+        "30000_updates",
+        "unchanged_original_exploration_schedule",
+        "verified_6000_update_prefix",
+        "five_session_mean_q_deployment"
+      ],
+      "implementations": [
+        "portfolio_rl.multiasset_long_training:train_extended_policy",
+        "portfolio_rl.multiasset_long_training:training_probe_observations"
+      ],
+      "protocols": [
+        "experiments/multiasset_long_training.json"
+      ],
+      "commands": [
+        "make multiasset-long-training"
+      ],
+      "results": [
+        "results/multiasset_long_training/summary.csv",
+        "results/multiasset_long_training/decision.json",
+        "results/multiasset_long_training/training_details.json"
+      ],
+      "implementation_revision": "8c8c7ca",
+      "checkpoint_tag": "archive/experiment/multiasset-long-training"
     }
   ],
   "verification": {
-    "unit_tests_passed_with_deep_dependency": 102,
+    "unit_tests_passed_with_deep_dependency": 115,
     "implementation_and_result_files_preserved": true,
     "passive_accounting_references_verified": 4,
     "transitions_per_passive_reference": 1001,
@@ -362,7 +388,8 @@
       "results/multiasset_five_session/decision.json",
       "results/multiasset_majority_vote/decision.json",
       "results/multiasset_interval_training/decision.json",
-      "results/multiasset_reward_scaling/decision.json"
+      "results/multiasset_reward_scaling/decision.json",
+      "results/multiasset_long_training/decision.json"
     ],
     "migration_changes_strategy": false
   },
