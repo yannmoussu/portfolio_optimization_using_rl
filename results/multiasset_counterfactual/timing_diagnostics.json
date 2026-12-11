@@ -1,0 +1,46 @@
+{
+  "2012_2015": {
+    "status": "Post-hoc descriptive diagnostic; not used for training or strategy selection",
+    "total_excess_log_growth_vs_qqq": -0.046352456161859124,
+    "largest_relative_loss_signal_date": "2015-03-25",
+    "largest_relative_loss_execution_date": "2015-03-26",
+    "largest_relative_loss_valuation_date": "2015-03-26",
+    "action_at_largest_relative_loss": "TLT",
+    "largest_previous_holding": "value_QQQ",
+    "single_row_excess_log_growth_vs_qqq": -0.01834850434646107,
+    "single_row_relative_wealth_change_vs_qqq": -0.018181195393007655
+  },
+  "2016_2018": {
+    "status": "Post-hoc descriptive diagnostic; not used for training or strategy selection",
+    "total_excess_log_growth_vs_qqq": 0.0035792169454378353,
+    "largest_relative_loss_signal_date": "2016-02-12",
+    "largest_relative_loss_execution_date": "2016-02-16",
+    "largest_relative_loss_valuation_date": "2016-02-16",
+    "action_at_largest_relative_loss": "hold",
+    "largest_previous_holding": "value_TLT",
+    "single_row_excess_log_growth_vs_qqq": -0.03292266388732301,
+    "single_row_relative_wealth_change_vs_qqq": -0.03238661184646643
+  },
+  "2019_2021": {
+    "status": "Post-hoc descriptive diagnostic; not used for training or strategy selection",
+    "total_excess_log_growth_vs_qqq": -0.3903602043077896,
+    "largest_relative_loss_signal_date": "2020-04-03",
+    "largest_relative_loss_execution_date": "2020-04-06",
+    "largest_relative_loss_valuation_date": "2020-04-06",
+    "action_at_largest_relative_loss": "hold",
+    "largest_previous_holding": "value_TLT",
+    "single_row_excess_log_growth_vs_qqq": -0.07166880358188976,
+    "single_row_relative_wealth_change_vs_qqq": -0.06916086464806237
+  },
+  "2022_2025": {
+    "status": "Post-hoc descriptive diagnostic; not used for training or strategy selection",
+    "total_excess_log_growth_vs_qqq": -0.12614749685513615,
+    "largest_relative_loss_signal_date": "2025-05-09",
+    "largest_relative_loss_execution_date": "2025-05-12",
+    "largest_relative_loss_valuation_date": "2025-05-12",
+    "action_at_largest_relative_loss": "QQQ",
+    "largest_previous_holding": "value_TLT",
+    "single_row_excess_log_growth_vs_qqq": -0.047163796308534955,
+    "single_row_relative_wealth_change_vs_qqq": -0.0460688656053572
+  }
+}

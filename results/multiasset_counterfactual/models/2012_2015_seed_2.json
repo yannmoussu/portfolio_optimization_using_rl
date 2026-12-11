@@ -1,0 +1,38 @@
+{
+  "seed": 2,
+  "updates": 6000,
+  "interactions": 25020,
+  "episodes_started": 100,
+  "parameters": 5830,
+  "final_huber_loss": 74.37198638916016,
+  "action_counts": {
+    "hold": 4995,
+    "cash": 2307,
+    "SPY": 3951,
+    "QQQ": 7876,
+    "TLT": 3699,
+    "equal_weight": 2192
+  },
+  "training_first_date": "2002-07-30",
+  "training_last_date": "2011-12-30",
+  "normalization_last_signal": "2011-12-28",
+  "elapsed_seconds": 8.997916124997573,
+  "device": "cpu",
+  "training_method": "all_action_double_dqn",
+  "counterfactual_actions_per_state": 6,
+  "counterfactual_transitions": 150120,
+  "counterfactual_transition_counts": {
+    "hold": 25020,
+    "cash": 25020,
+    "SPY": 25020,
+    "QQQ": 25020,
+    "TLT": 25020,
+    "equal_weight": 25020
+  },
+  "optimizer_target_pairs": 9216000,
+  "simulator_step_calls": 175140,
+  "behavior_fork_equality_verified": true,
+  "replay_size": 25020,
+  "replay_capacity": 50000,
+  "checkpoint_sha256": "d68a3fb3acc7a09957146e698617e0448cdef9678cf6be17fde2281d93f8da9c"
+}

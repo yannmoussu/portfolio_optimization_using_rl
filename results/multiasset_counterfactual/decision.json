@@ -1,0 +1,18 @@
+{
+  "candidate": "multiasset_counterfactual_v1",
+  "eligible_for_development_promotion": false,
+  "gates": {
+    "positive_aggregate_excess_vs_spy": true,
+    "enough_positive_windows_vs_spy": false,
+    "each_seed_positive_aggregate_excess_vs_spy": false,
+    "beats_each_passive_reference_in_aggregate": false
+  },
+  "evaluation_status": "All windows have already been inspected in earlier project research; none is an untouched final test",
+  "independent_outperformance_established": false,
+  "hyperparameters_changed_after_evaluation": false,
+  "training_performed": true,
+  "baseline_controls_verified": 16,
+  "improves_previous_ensemble_aggregate_growth": false,
+  "retained_candidate": false,
+  "training_settings_changed_after_evaluation": false
+}

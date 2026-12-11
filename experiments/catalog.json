@@ -309,10 +309,36 @@
       ],
       "implementation_revision": "8c8c7ca",
       "checkpoint_tag": "archive/experiment/multiasset-long-training"
+    },
+    {
+      "id": "multiasset_counterfactual",
+      "variants": [
+        "all_action_simulator_forks",
+        "grouped_action_replay",
+        "double_dqn_full_action_loss",
+        "five_session_mean_q_deployment"
+      ],
+      "implementations": [
+        "portfolio_rl.multiasset_counterfactual:all_action_transitions",
+        "portfolio_rl.multiasset_counterfactual:train_counterfactual_policy"
+      ],
+      "protocols": [
+        "experiments/multiasset_counterfactual.json"
+      ],
+      "commands": [
+        "make multiasset-counterfactual"
+      ],
+      "results": [
+        "results/multiasset_counterfactual/summary.csv",
+        "results/multiasset_counterfactual/decision.json",
+        "results/multiasset_counterfactual/training_details.json"
+      ],
+      "implementation_revision": "3bbd9e7",
+      "checkpoint_tag": "archive/experiment/multiasset-counterfactual"
     }
   ],
   "verification": {
-    "unit_tests_passed_with_deep_dependency": 115,
+    "unit_tests_passed_with_deep_dependency": 125,
     "implementation_and_result_files_preserved": true,
     "passive_accounting_references_verified": 4,
     "transitions_per_passive_reference": 1001,
@@ -389,7 +415,8 @@
       "results/multiasset_majority_vote/decision.json",
       "results/multiasset_interval_training/decision.json",
       "results/multiasset_reward_scaling/decision.json",
-      "results/multiasset_long_training/decision.json"
+      "results/multiasset_long_training/decision.json",
+      "results/multiasset_counterfactual/decision.json"
     ],
     "migration_changes_strategy": false
   },
