@@ -1,0 +1,192 @@
+{
+  "assets": {
+    "SPY": "data/spy_extended.csv",
+    "QQQ": "data/qqq_extended.csv",
+    "TLT": "data/tlt_adjusted.csv"
+  },
+  "input_sha256": {
+    "SPY": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+    "QQQ": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+    "TLT": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c"
+  },
+  "data_end": "2025-12-31",
+  "initial_capital": 10000,
+  "benchmark": "SPY",
+  "lookback": 20,
+  "costs": {
+    "proportional": 0.0005,
+    "quadratic": 0.0001
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "windows": [
+    {
+      "name": "2012_2015",
+      "train_end": "2011-12-31",
+      "start": "2012-01-01",
+      "end": "2015-12-31"
+    },
+    {
+      "name": "2016_2018",
+      "train_end": "2015-12-31",
+      "start": "2016-01-01",
+      "end": "2018-12-31"
+    },
+    {
+      "name": "2019_2021",
+      "train_end": "2018-12-31",
+      "start": "2019-01-01",
+      "end": "2021-12-31"
+    },
+    {
+      "name": "2022_2025",
+      "train_end": "2021-12-31",
+      "start": "2022-01-01",
+      "end": "2025-12-31"
+    }
+  ],
+  "references": [
+    "SPY_buy_hold",
+    "QQQ_buy_hold",
+    "TLT_buy_hold",
+    "equal_weight_monthly",
+    "cash"
+  ],
+  "promotion": {
+    "primary_score": "Sum of ensemble net log wealth ratios against SPY across windows",
+    "require_positive_aggregate_excess_vs_spy": true,
+    "minimum_positive_windows_vs_spy": 3,
+    "require_each_seed_positive_aggregate_excess_vs_spy": true,
+    "require_ensemble_beats_each_passive_reference_in_aggregate": true,
+    "interpretation": "Development promotion screen only; passing it cannot establish independent future outperformance"
+  },
+  "evaluation_status": "All windows have already been inspected in earlier project research; none is an untouched final test",
+  "decision_interval_sessions": 5,
+  "cadence_rule": "Query the frozen policy at the first signal and every fifth signal thereafter; choose hold on all intervening signals; reset the counter at each evaluation window",
+  "observation_rule": "At permitted decisions use the current portfolio observation from this cadence strategy, not the daily strategy portfolio weights",
+  "name": "multiasset_reward_scaling_v1",
+  "registered_on": "2026-12-11",
+  "purpose": "One fixed reward-scale experiment with the original daily Double DQN learner and five-session deployment",
+  "hypothesis": "Expressing the learning reward in percentage-point log-growth units rather than basis points may improve finite-budget optimization with the unchanged unit-threshold Huber loss",
+  "training": {
+    "hidden": [
+      64,
+      64
+    ],
+    "updates": 6000,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gamma": 0.99,
+    "batch_size": 256,
+    "gradient_clip": 10.0,
+    "target_update_interval": 100,
+    "replay_capacity": 50000,
+    "learning_starts": 1024,
+    "train_interval": 4,
+    "episode_sessions": 252,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_fraction": 0.8,
+    "device": "cpu",
+    "threads": 1
+  },
+  "training_sampling": "Uniform random contiguous 252-transition episodes within the expanding training panel, reset to cash; epsilon-greedy actions and uniform replay; no evaluation transitions",
+  "normalization": "Fit market feature mean and standard deviation on training signal dates only, clip standardized values to [-10, 10], map portfolio weights to [-1, 1]",
+  "ensemble": "Arithmetic mean of the three seed Q-value vectors at the current portfolio observation, followed by argmax; ties use the first action; no seed selection",
+  "training_control": "Original daily training, not the unsuccessful five-session block-training variant; only the reward supplied to replay is multiplied by 0.01",
+  "training_reward_multiplier": 0.01,
+  "original_reward_units": "10000 times the difference of net daily log wealth growth and SPY net daily log wealth growth",
+  "learning_reward_units": "100 times the difference of net daily log wealth growth and SPY net daily log wealth growth",
+  "reward_scale_rationale": "A single decimal unit conversion fixed before fitting; no scale grid, reward clipping, extra transaction penalty, or per-window tuning",
+  "evaluation_reward_units": "Unchanged basis points in original daily environment paths and metrics",
+  "objective_caveat": "A positive constant preserves the exact discounted-return policy ranking, but neural optimization is not scale invariant because initialization, Huber threshold, learning rate, gradient clipping and weight decay remain fixed",
+  "loss_interpretation": "Loss values in different reward units cannot be compared directly as evidence of improved learning or profitability",
+  "baseline_protocol": "experiments/multiasset_five_session.json",
+  "baseline_protocol_sha256": "520cd572c2c14fde82b3dc76c67cd587645f1dbf5b54c6d91b2caabaab1054a0",
+  "baseline_training_protocol": "experiments/multiasset_double_dqn.json",
+  "baseline_training_protocol_sha256": "0e79b4afee4a45037d82ff5e360b9c570dad8c2bdfebad234d451572364adebe",
+  "baseline_results": "results/multiasset_five_session",
+  "baseline_manifest_sha256": "4be450230fe7949acc4a489c9bb4569156812a6a0fb7b5791aeaca5646220203",
+  "baseline_metrics_sha256": "449e5b8151413b317c853f801502d66d9c37d9c854844c0e1c6b2b5c54d1d18a",
+  "baseline_frozen_models": [
+    {
+      "window": "2012_2015",
+      "seed": 0,
+      "path": "models/multiasset_daily_dqn/2012_2015_seed_0.pt",
+      "sha256": "292ac7f20a51d03785493e4d8126b22aa73f9abfe97973bfde04252b72721111"
+    },
+    {
+      "window": "2012_2015",
+      "seed": 1,
+      "path": "models/multiasset_daily_dqn/2012_2015_seed_1.pt",
+      "sha256": "bf723a3c0e0bfc6dbca5cae4830b69567b4bc340a7073af5e5f847ccd38c0b47"
+    },
+    {
+      "window": "2012_2015",
+      "seed": 2,
+      "path": "models/multiasset_daily_dqn/2012_2015_seed_2.pt",
+      "sha256": "5d4d234e5df1c0fe2dcf586dde8ffb0fe2b5a87d33d6e1977a66872dc154509b"
+    },
+    {
+      "window": "2016_2018",
+      "seed": 0,
+      "path": "models/multiasset_daily_dqn/2016_2018_seed_0.pt",
+      "sha256": "5f1d8a12ad45cad62b07878368d5ee1d767f47a7b598862fc7acb282f0921da4"
+    },
+    {
+      "window": "2016_2018",
+      "seed": 1,
+      "path": "models/multiasset_daily_dqn/2016_2018_seed_1.pt",
+      "sha256": "540b80c77288d3d16df978536b53dac2b2b3672d33455e7e5b1393975e3c59f7"
+    },
+    {
+      "window": "2016_2018",
+      "seed": 2,
+      "path": "models/multiasset_daily_dqn/2016_2018_seed_2.pt",
+      "sha256": "d61a65245746e7c8dcb07d22189d266d5b3f31af39895476095ebb6a80d76686"
+    },
+    {
+      "window": "2019_2021",
+      "seed": 0,
+      "path": "models/multiasset_daily_dqn/2019_2021_seed_0.pt",
+      "sha256": "c3f8a204de71e04d331b64528451f0e7d8b855bc39e15cc05778a12d80f3edbe"
+    },
+    {
+      "window": "2019_2021",
+      "seed": 1,
+      "path": "models/multiasset_daily_dqn/2019_2021_seed_1.pt",
+      "sha256": "f3d8f732b6b315e9441c970f7e6aae5450296bac734c33187b67100d6edd5ed6"
+    },
+    {
+      "window": "2019_2021",
+      "seed": 2,
+      "path": "models/multiasset_daily_dqn/2019_2021_seed_2.pt",
+      "sha256": "2b3edea06a7f54922198c383f717a926e877bbd1e8a7a6d1da8186b83da72042"
+    },
+    {
+      "window": "2022_2025",
+      "seed": 0,
+      "path": "models/multiasset_daily_dqn/2022_2025_seed_0.pt",
+      "sha256": "77324f06a7a05acfa116303d4ee000570f7d49dc56773240c9b5be9afa471863"
+    },
+    {
+      "window": "2022_2025",
+      "seed": 1,
+      "path": "models/multiasset_daily_dqn/2022_2025_seed_1.pt",
+      "sha256": "88d628dc33ec331cd15d9eddd41bece3e172463afc8d4bf9be4bb5ed214a65e1"
+    },
+    {
+      "window": "2022_2025",
+      "seed": 2,
+      "path": "models/multiasset_daily_dqn/2022_2025_seed_2.pt",
+      "sha256": "2442971779e5ac5711919d71ba32f0c99888fdd3cebca225122814bba5981c56"
+    }
+  ],
+  "retention_rule": "Require every unchanged promotion gate and greater ensemble aggregate net log growth than the daily-trained five-session mean-Q reference; retain all seeds and windows regardless of outcome",
+  "stopping_rule": "Run this scale once; no adjustment of scale, Huber threshold, optimizer, budget, actions, cadence, or seed selection after outcomes",
+  "training_performed": true,
+  "output": "results/multiasset_reward_scaling"
+}
