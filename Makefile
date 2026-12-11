@@ -1,5 +1,5 @@
 .PHONY: setup test test-deep download run smoke report passive environment-check \
-	multiasset-dqn multiasset-five-session research-validate research-convergence
+	multiasset-dqn multiasset-five-session multiasset-majority-vote research-validate research-convergence
 
 setup:
 	uv sync --locked --no-editable
@@ -37,6 +37,9 @@ multiasset-dqn:
 
 multiasset-five-session:
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_cadence
+
+multiasset-majority-vote:
+	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_voting
 
 smoke:
 	uv run --no-editable portfolio-rl run --steps 100 --seeds 0 --output tmp/smoke
