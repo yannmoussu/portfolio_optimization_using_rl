@@ -258,10 +258,35 @@
       ],
       "implementation_revision": "657121a",
       "checkpoint_tag": "archive/experiment/multiasset-interval-training"
+    },
+    {
+      "id": "multiasset_reward_scaling",
+      "variants": [
+        "fixed_training_reward_multiplier_0.01",
+        "original_daily_training",
+        "five_session_mean_q_deployment"
+      ],
+      "implementations": [
+        "portfolio_rl.multiasset_reward_scaling:RewardScaledEnvironment",
+        "portfolio_rl.multiasset_reward_scaling:train_scaled_policy"
+      ],
+      "protocols": [
+        "experiments/multiasset_reward_scaling.json"
+      ],
+      "commands": [
+        "make multiasset-reward-scaling"
+      ],
+      "results": [
+        "results/multiasset_reward_scaling/summary.csv",
+        "results/multiasset_reward_scaling/decision.json",
+        "results/multiasset_reward_scaling/training_details.json"
+      ],
+      "implementation_revision": "8f6ae8e",
+      "checkpoint_tag": "archive/experiment/multiasset-reward-scaling"
     }
   ],
   "verification": {
-    "unit_tests_passed_with_deep_dependency": 92,
+    "unit_tests_passed_with_deep_dependency": 102,
     "implementation_and_result_files_preserved": true,
     "passive_accounting_references_verified": 4,
     "transitions_per_passive_reference": 1001,
@@ -336,7 +361,8 @@
       "results/multiasset_dqn/decision.json",
       "results/multiasset_five_session/decision.json",
       "results/multiasset_majority_vote/decision.json",
-      "results/multiasset_interval_training/decision.json"
+      "results/multiasset_interval_training/decision.json",
+      "results/multiasset_reward_scaling/decision.json"
     ],
     "migration_changes_strategy": false
   },

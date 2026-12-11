@@ -1,0 +1,31 @@
+{
+  "seed": 0,
+  "updates": 6000,
+  "interactions": 25020,
+  "episodes_started": 100,
+  "parameters": 5830,
+  "final_huber_loss": 0.7266231179237366,
+  "action_counts": {
+    "hold": 5103,
+    "cash": 4095,
+    "SPY": 4274,
+    "QQQ": 3804,
+    "TLT": 4691,
+    "equal_weight": 3053
+  },
+  "training_first_date": "2002-07-30",
+  "training_last_date": "2021-12-31",
+  "normalization_last_signal": "2021-12-29",
+  "elapsed_seconds": 3.1879600419997587,
+  "device": "cpu",
+  "training_reward_multiplier": 0.01,
+  "environment_reward_scale": 10000.0,
+  "training_reward_count": 25020,
+  "raw_reward_mean": -3.0574511421107764,
+  "raw_reward_std": 111.54222187926014,
+  "raw_reward_abs_max": 1786.4120106534015,
+  "learning_reward_mean": -0.030574511421107765,
+  "learning_reward_std": 1.1154222187926015,
+  "learning_reward_abs_max": 17.864120106534013,
+  "checkpoint_sha256": "6ce424757f1440ca4b8ad77198ec164ef60fffab10a581adb54eda6eb4f769a1"
+}
