@@ -1,6 +1,7 @@
 .PHONY: setup test test-deep download run smoke report passive environment-check \
 	multiasset-dqn multiasset-five-session multiasset-majority-vote multiasset-interval-training \
-	multiasset-reward-scaling multiasset-long-training research-validate research-convergence
+	multiasset-reward-scaling multiasset-long-training multiasset-counterfactual \
+	research-validate research-convergence
 
 setup:
 	uv sync --locked --no-editable
@@ -50,6 +51,9 @@ multiasset-reward-scaling:
 
 multiasset-long-training:
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_long_research
+
+multiasset-counterfactual:
+	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_counterfactual_research
 
 smoke:
 	uv run --no-editable portfolio-rl run --steps 100 --seeds 0 --output tmp/smoke
