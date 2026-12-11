@@ -209,10 +209,34 @@
         "results/multiasset_five_session/summary.csv",
         "results/multiasset_five_session/decision.json"
       ]
+    },
+    {
+      "id": "multiasset_majority_vote",
+      "variants": [
+        "strict_majority_three_networks",
+        "hold_without_majority",
+        "five_session_cadence"
+      ],
+      "implementations": [
+        "portfolio_rl.multiasset_voting:MajorityVotePolicy"
+      ],
+      "protocols": [
+        "experiments/multiasset_majority_vote.json"
+      ],
+      "commands": [
+        "make multiasset-majority-vote"
+      ],
+      "results": [
+        "results/multiasset_majority_vote/summary.csv",
+        "results/multiasset_majority_vote/decision.json",
+        "results/multiasset_majority_vote/vote_summary.csv"
+      ],
+      "implementation_revision": "bc1270c",
+      "checkpoint_tag": "archive/experiment/multiasset-majority-vote"
     }
   ],
   "verification": {
-    "unit_tests_passed_with_deep_dependency": 63,
+    "unit_tests_passed_with_deep_dependency": 77,
     "implementation_and_result_files_preserved": true,
     "passive_accounting_references_verified": 4,
     "transitions_per_passive_reference": 1001,
@@ -285,8 +309,10 @@
     "rule": "Activate a retained strategy only through an explicit recorded choice justified by its declared evaluation protocol",
     "last_recorded_promotion_decisions": [
       "results/multiasset_dqn/decision.json",
-      "results/multiasset_five_session/decision.json"
+      "results/multiasset_five_session/decision.json",
+      "results/multiasset_majority_vote/decision.json"
     ],
     "migration_changes_strategy": false
-  }
+  },
+  "last_experiment_date": "2026-12-11"
 }

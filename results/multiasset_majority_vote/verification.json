@@ -1,0 +1,18 @@
+{
+  "unit_tests_passed": 77,
+  "new_ensemble_paths_verified": 4,
+  "baseline_controls_verified": 16,
+  "frozen_models_verified": 12,
+  "votes_verified": 704,
+  "unanimous_decisions": 113,
+  "fallback_holds": 97,
+  "different_from_mean_q_at_same_observation": 164,
+  "all_source_and_protocol_checksums_match": true,
+  "intermediate_units_held_exactly": true,
+  "self_financing_accounting_matches": true,
+  "baseline_reference_and_seed_metrics_unchanged": true,
+  "maximum_reward_telescoping_error_bps": 1.0809344530571252e-09,
+  "maximum_control_equity_error_dollars": 5.093170329928398e-11,
+  "readme_and_local_final_evaluation_unchanged": true,
+  "training_performed": false
+}

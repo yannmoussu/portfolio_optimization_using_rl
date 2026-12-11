@@ -1,0 +1,192 @@
+{
+  "protocol_sha256": "84f385d9c23c51db542fd612afb8f327628efb0f8228664ab14d2b65f3188223",
+  "source_sha256": {
+    "data.py": "4be17f4ef58f55bdfddeb3a46c06b3ca5abb5c9ed99cbc3f34bfa69f26a23dda",
+    "environment.py": "0d1e5d9dbe392f544ba350de7b60e97aa2ed8d6bbcbdf52b3ce5ef2b59b6963a",
+    "multiasset.py": "51d6d80a406ada2040a9cb47fcd609e3721a247b4aa7a6a81d370f86eae63e06",
+    "multiasset_deep.py": "d91d716eaadf6f3d90a47c6fcc4e482b10d38bea687f72138d5f30ac6bb81ccf",
+    "multiasset_research.py": "498e6a0cc8fdf9461fae65e81ddb661338e5f986d135b53711b522e09bc53db0",
+    "multiasset_cadence.py": "18f9d99d3a0d9a77af0c3f313fce5b38b382bd09857893d76cebbef35e11c884",
+    "multiasset_voting.py": "3c5194cb9afadd35d7bcdcb5bee8c21fd5316e8bf955235ddbef0b03b7b3a824"
+  },
+  "python_version": "3.13.9",
+  "torch_version": "2.15.0",
+  "numpy_version": "2.5.5",
+  "pandas_version": "3.1.2",
+  "experiment_id": "fffa71ff0329277f08cd826e4d722a845293a4aedc387a3ab9f6c2abb39bd6e4",
+  "protocol": {
+    "assets": {
+      "SPY": "data/spy_extended.csv",
+      "QQQ": "data/qqq_extended.csv",
+      "TLT": "data/tlt_adjusted.csv"
+    },
+    "input_sha256": {
+      "SPY": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+      "QQQ": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+      "TLT": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c"
+    },
+    "data_end": "2025-12-31",
+    "initial_capital": 10000,
+    "benchmark": "SPY",
+    "lookback": 20,
+    "costs": {
+      "proportional": 0.0005,
+      "quadratic": 0.0001
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "windows": [
+      {
+        "name": "2012_2015",
+        "train_end": "2011-12-31",
+        "start": "2012-01-01",
+        "end": "2015-12-31"
+      },
+      {
+        "name": "2016_2018",
+        "train_end": "2015-12-31",
+        "start": "2016-01-01",
+        "end": "2018-12-31"
+      },
+      {
+        "name": "2019_2021",
+        "train_end": "2018-12-31",
+        "start": "2019-01-01",
+        "end": "2021-12-31"
+      },
+      {
+        "name": "2022_2025",
+        "train_end": "2021-12-31",
+        "start": "2022-01-01",
+        "end": "2025-12-31"
+      }
+    ],
+    "references": [
+      "SPY_buy_hold",
+      "QQQ_buy_hold",
+      "TLT_buy_hold",
+      "equal_weight_monthly",
+      "cash"
+    ],
+    "promotion": {
+      "primary_score": "Sum of ensemble net log wealth ratios against SPY across windows",
+      "require_positive_aggregate_excess_vs_spy": true,
+      "minimum_positive_windows_vs_spy": 3,
+      "require_each_seed_positive_aggregate_excess_vs_spy": true,
+      "require_ensemble_beats_each_passive_reference_in_aggregate": true,
+      "interpretation": "Development promotion screen only; passing it cannot establish independent future outperformance"
+    },
+    "evaluation_status": "All windows have already been inspected in earlier project research; none is an untouched final test",
+    "decision_interval_sessions": 5,
+    "cadence_rule": "Query the frozen policy at the first signal and every fifth signal thereafter; choose hold on all intervening signals; reset the counter at each evaluation window",
+    "observation_rule": "At permitted decisions use the current portfolio observation from this cadence strategy, not the daily strategy portfolio weights",
+    "frozen_models": [
+      {
+        "window": "2012_2015",
+        "seed": 0,
+        "path": "models/multiasset_daily_dqn/2012_2015_seed_0.pt",
+        "sha256": "292ac7f20a51d03785493e4d8126b22aa73f9abfe97973bfde04252b72721111"
+      },
+      {
+        "window": "2012_2015",
+        "seed": 1,
+        "path": "models/multiasset_daily_dqn/2012_2015_seed_1.pt",
+        "sha256": "bf723a3c0e0bfc6dbca5cae4830b69567b4bc340a7073af5e5f847ccd38c0b47"
+      },
+      {
+        "window": "2012_2015",
+        "seed": 2,
+        "path": "models/multiasset_daily_dqn/2012_2015_seed_2.pt",
+        "sha256": "5d4d234e5df1c0fe2dcf586dde8ffb0fe2b5a87d33d6e1977a66872dc154509b"
+      },
+      {
+        "window": "2016_2018",
+        "seed": 0,
+        "path": "models/multiasset_daily_dqn/2016_2018_seed_0.pt",
+        "sha256": "5f1d8a12ad45cad62b07878368d5ee1d767f47a7b598862fc7acb282f0921da4"
+      },
+      {
+        "window": "2016_2018",
+        "seed": 1,
+        "path": "models/multiasset_daily_dqn/2016_2018_seed_1.pt",
+        "sha256": "540b80c77288d3d16df978536b53dac2b2b3672d33455e7e5b1393975e3c59f7"
+      },
+      {
+        "window": "2016_2018",
+        "seed": 2,
+        "path": "models/multiasset_daily_dqn/2016_2018_seed_2.pt",
+        "sha256": "d61a65245746e7c8dcb07d22189d266d5b3f31af39895476095ebb6a80d76686"
+      },
+      {
+        "window": "2019_2021",
+        "seed": 0,
+        "path": "models/multiasset_daily_dqn/2019_2021_seed_0.pt",
+        "sha256": "c3f8a204de71e04d331b64528451f0e7d8b855bc39e15cc05778a12d80f3edbe"
+      },
+      {
+        "window": "2019_2021",
+        "seed": 1,
+        "path": "models/multiasset_daily_dqn/2019_2021_seed_1.pt",
+        "sha256": "f3d8f732b6b315e9441c970f7e6aae5450296bac734c33187b67100d6edd5ed6"
+      },
+      {
+        "window": "2019_2021",
+        "seed": 2,
+        "path": "models/multiasset_daily_dqn/2019_2021_seed_2.pt",
+        "sha256": "2b3edea06a7f54922198c383f717a926e877bbd1e8a7a6d1da8186b83da72042"
+      },
+      {
+        "window": "2022_2025",
+        "seed": 0,
+        "path": "models/multiasset_daily_dqn/2022_2025_seed_0.pt",
+        "sha256": "77324f06a7a05acfa116303d4ee000570f7d49dc56773240c9b5be9afa471863"
+      },
+      {
+        "window": "2022_2025",
+        "seed": 1,
+        "path": "models/multiasset_daily_dqn/2022_2025_seed_1.pt",
+        "sha256": "88d628dc33ec331cd15d9eddd41bece3e172463afc8d4bf9be4bb5ed214a65e1"
+      },
+      {
+        "window": "2022_2025",
+        "seed": 2,
+        "path": "models/multiasset_daily_dqn/2022_2025_seed_2.pt",
+        "sha256": "2442971779e5ac5711919d71ba32f0c99888fdd3cebca225122814bba5981c56"
+      }
+    ],
+    "name": "multiasset_majority_vote_v1",
+    "registered_on": "2026-12-11",
+    "purpose": "One fixed majority-vote ensemble compared with the frozen five-session mean-Q ensemble",
+    "hypothesis": "Combining network action rankings rather than raw Q-value magnitudes may improve net allocation performance",
+    "policy_type": "Three frozen daily Double DQN networks, strict-majority voting, and the unchanged five-session execution heuristic",
+    "voting_rule": "Each network votes for its argmax action at the current ensemble portfolio observation; choose an action only when more than half of the three votes agree",
+    "tie_rule": "If no action has a strict majority, hold the current units even when no network voted hold; never use Q magnitudes or realized seed returns to break a tie",
+    "training_performed": false,
+    "baseline_revision": "f8e2a3d1b7b3c707d5ff2b5cd60065dd052c68d6",
+    "baseline_protocol": "experiments/multiasset_five_session.json",
+    "baseline_protocol_sha256": "520cd572c2c14fde82b3dc76c67cd587645f1dbf5b54c6d91b2caabaab1054a0",
+    "baseline_results": "results/multiasset_five_session",
+    "baseline_manifest_sha256": "4be450230fe7949acc4a489c9bb4569156812a6a0fb7b5791aeaca5646220203",
+    "baseline_metrics_sha256": "449e5b8151413b317c853f801502d66d9c37d9c854844c0e1c6b2b5c54d1d18a",
+    "control": "Reproduce all twelve individual-seed and four mean-Q five-session paths before computing the majority-vote counterparts",
+    "primary_comparison": "Sum of ensemble net log wealth differences against the previous five-session mean-Q ensemble on the same four windows",
+    "retention_rule": "Retain as a stronger candidate only if the existing promotion screen passes and aggregate net growth exceeds the previous ensemble",
+    "diagnostics": "Record every vote, strict-majority or fallback decision, and the mean-Q action at the same majority-portfolio observation; these diagnostics do not select parameters",
+    "stopping_rule": "Evaluate this single fixed voting and tie rule once, keep every window and control, and do not vary voting, tie handling, cadence, models, or data in response to its outcomes",
+    "output": "results/multiasset_majority_vote"
+  },
+  "implementation_revision": "bc1270c6dc1a7f48d4f4bef96b475cd01504c45f",
+  "started_at_utc": "2026-12-11T18:19:15.337134+00:00",
+  "training_performed": false,
+  "risk_valuation": "Close-to-close within each window; terminal mark at final open",
+  "aggregation": "Sum of window log growth; windows reset independently to cash, not a continuous live portfolio",
+  "individual_seed_metrics": "Baseline seeds reused after path checks",
+  "vote_columns": {
+    "vote_0": 0,
+    "vote_1": 1,
+    "vote_2": 2
+  }
+}
