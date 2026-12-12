@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "updated_on": "2026-12-12",
+  "purpose": "Organize the implemented project by research questions, shared bases, evidence and decisions",
+  "classification_status": "Retrospective grouping of completed evidence; the Agile workflow below guides future increments and does not claim that past work followed formal Scrum",
+  "product_goal": "A reproducible long-only portfolio policy with net compounded growth above SPY buy and hold",
+  "primary_benchmark": "SPY_buy_hold",
+  "reference_bot_method": "multiasset_five_session",
+  "comparison_vocabulary": {
+    "reference_bot": "The retained research comparison bot, not the SPY benchmark or a validated production policy",
+    "benchmark": "SPY buy and hold; other passive portfolios remain comparators"
+  },
+  "historical_decision_rules": "All recorded experiment decisions remain unchanged; a completed implementation and an economically retained candidate are separate outcomes",
+  "evidence_scope": "All historical evaluation windows, including the original 2026 final evaluation, have already been observed; this reorganization creates no new independent test",
+  "tree": {
+    "id": "objective",
+    "title": "Net growth after costs",
+    "question": "What must change for RL to add useful allocation value?",
+    "children": [
+      {
+        "id": "formulation",
+        "title": "Problem formulation and accounting",
+        "question": "Which representation permits a meaningful control and benchmark comparison?",
+        "children": [
+          {
+            "id": "unit_inventory",
+            "title": "Unit-inventory control",
+            "question": "Can exact control, Q-learning and SARSA solve and explain the small inventory model?",
+            "method_ids": [
+              "inventory_td",
+              "inventory_exact",
+              "inventory_heuristics"
+            ],
+            "outcome": "Useful model and learning diagnostics; historical policies do not beat their capped passive comparator"
+          },
+          {
+            "id": "capital_weights",
+            "title": "Capital-weighted SPY control",
+            "question": "Do equity weights and improved training produce a useful single-asset policy?",
+            "method_ids": [
+              "balanced_normalized_td",
+              "normalized_exact",
+              "normalized_heuristics",
+              "single_asset_double_dqn"
+            ],
+            "outcome": "Improved synthetic fit; pooled neural validation lead fails the original 2026 comparison"
+          },
+          {
+            "id": "shared_accounting",
+            "title": "Multi-asset data and accounting",
+            "question": "Can several assets be compared under one causal self-financing execution model?",
+            "method_ids": [
+              "multiasset_passive"
+            ],
+            "outcome": "Verified shared platform and passive controls; engineering evidence rather than a learned performance gain"
+          }
+        ]
+      },
+      {
+        "id": "controlled_comparisons",
+        "title": "Controlled multi-asset comparisons",
+        "question": "Which intervention improves the same reference under fixed costs and development windows?",
+        "children": [
+          {
+            "id": "daily_control",
+            "title": "Daily multi-asset Double DQN",
+            "question": "Does the first learned multi-asset policy beat passive controls?",
+            "method_ids": [
+              "multiasset_daily_double_dqn"
+            ],
+            "outcome": "Baseline for controlled comparisons; promotion gates fail",
+            "children": [
+              {
+                "id": "reference_bot",
+                "title": "Five-session reference bot",
+                "question": "Does restricting execution of frozen daily networks improve net growth?",
+                "method_ids": [
+                  "multiasset_five_session"
+                ],
+                "outcome": "Research reference bot; improved over daily execution but still fails the passive-reference promotion gate",
+                "children": [
+                  {
+                    "id": "aggregation",
+                    "title": "Ensemble aggregation",
+                    "question": "Does majority voting improve on mean Q values?",
+                    "method_ids": [
+                      "multiasset_majority_vote"
+                    ],
+                    "outcome": "Practically tied aggregate growth; not retained under the registered rule"
+                  },
+                  {
+                    "id": "persistence",
+                    "title": "Training action persistence",
+                    "question": "Does matching five-session control during training improve net growth?",
+                    "method_ids": [
+                      "multiasset_interval_training"
+                    ],
+                    "outcome": "Lower aggregate growth; not retained"
+                  },
+                  {
+                    "id": "reward_units",
+                    "title": "Learning reward units",
+                    "question": "Does a fixed multiplier of 0.01 improve finite-budget optimization?",
+                    "method_ids": [
+                      "multiasset_reward_scaling"
+                    ],
+                    "outcome": "Lower aggregate net growth; smaller numerical loss is not economic improvement"
+                  },
+                  {
+                    "id": "training_budget",
+                    "title": "Training budget",
+                    "question": "Does continuing the original trajectory to 30000 updates help?",
+                    "method_ids": [
+                      "multiasset_long_training"
+                    ],
+                    "outcome": "Lower aggregate growth; fixed training observations still show action changes"
+                  },
+                  {
+                    "id": "action_coverage",
+                    "title": "Counterfactual action coverage",
+                    "question": "Does using all six simulated outcomes per visited state help?",
+                    "method_ids": [
+                      "multiasset_counterfactual"
+                    ],
+                    "outcome": "Lower fees in three windows but no aggregate improvement over the reference bot"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "comparability_notes": [
+    "Different accounting scopes are separate formulation branches; their return levels are not ranked as matched ablations",
+    "The five reference-bot refinements are sibling alternatives, not successive cumulative modifications",
+    "All-action replay has more simulated action labels and target evaluations; it is not matched compute",
+    "Positive constant reward scaling changes numerical optimization without changing exact discounted policy ordering"
+  ],
+  "agile_workflow": {
+    "approach": "Lightweight Agile research with a prioritized backlog, small increments, review and retrospective; not a claim of full Scrum implementation",
+    "work_in_progress_limit": 1,
+    "flow": [
+      "backlog",
+      "ready",
+      "in_progress",
+      "review",
+      "done"
+    ],
+    "ready_when": [
+      "One research question and its comparison parent are identified",
+      "Inputs, allowed changes, run budget and acceptance criteria are recorded before outcomes"
+    ],
+    "done_when": [
+      "The intended increment is concrete and reviewable",
+      "Checks appropriate to the change pass and prior evidence is preserved",
+      "Experimental outcomes include every declared seed and window when applicable",
+      "The evidence and decision are recorded, including an unfavorable result",
+      "The English report is updated locally in its thematic section",
+      "A review and retrospective inform the next backlog priority"
+    ],
+    "completion_is_not_promotion": true,
+    "negative_experiment_can_be_done": true,
+    "review_focus": [
+      "What was learned about the product goal?",
+      "What remains uncertain?",
+      "Should the branch continue, be refined or be parked?"
+    ],
+    "delivery": "English commits at completed logical stages; one short-lived work branch; tested implementations on main; meaningful experiment tips archived",
+    "report_policy": "Keep the report local until project finalization and preserve the original detailed chronicle in a local archive",
+    "readme_policy": "Update only at an explicitly declared end of work session"
+  },
+  "backlog": [
+    {
+      "id": "DIAG-01",
+      "priority": 1,
+      "state": "backlog",
+      "epic": "Information and decision quality",
+      "question": "Do the current indicators contain an economically usable signal at the five-session horizon?",
+      "planned_increment": "One predeclared simple predictive diagnostic with chronological validation, label-boundary controls, constant/passive comparators and costs",
+      "completion_evidence": "A reproducible assessment whether or not a useful signal is found",
+      "new_experiment_started": false
+    },
+    {
+      "id": "DATA-01",
+      "priority": 2,
+      "state": "backlog",
+      "epic": "State representation",
+      "question": "Would one justified additional feature family improve the information supplied to the policy?",
+      "readiness_condition": "The diagnostic identifies a concrete information limitation; choose one family before its outcomes",
+      "new_experiment_started": false
+    },
+    {
+      "id": "MODEL-01",
+      "priority": 3,
+      "state": "backlog",
+      "epic": "Learning and aggregation",
+      "question": "Which specific learning or aggregation limitation remains after the signal diagnostic?",
+      "readiness_condition": "A measured limitation and a single testable intervention are available",
+      "new_experiment_started": false
+    },
+    {
+      "id": "VALID-01",
+      "priority": 4,
+      "state": "backlog",
+      "epic": "Independent evaluation",
+      "question": "How will a frozen candidate be assessed on genuinely unobserved later evidence?",
+      "readiness_condition": "A candidate, fixed evaluation protocol and unobserved evidence are available; existing 2026 evidence stays observed",
+      "new_experiment_started": false
+    }
+  ],
+  "method_catalog": "experiments/catalog.json",
+  "methodological_references": [
+    "https://agilemanifesto.org/principles.html",
+    "https://scrumguides.org/scrum-guide.html"
+  ]
+}

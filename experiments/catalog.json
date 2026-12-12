@@ -420,5 +420,6 @@
     ],
     "migration_changes_strategy": false
   },
-  "last_experiment_date": "2026-12-11"
+  "last_experiment_date": "2026-12-11",
+  "research_map": "experiments/research_map.json"
 }
