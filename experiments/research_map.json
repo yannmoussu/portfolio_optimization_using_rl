@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-12",
+  "updated_on": "2026-12-22",
   "purpose": "Organize the implemented project by research questions, shared bases, evidence and decisions",
   "classification_status": "Retrospective grouping of completed evidence; the Agile workflow below guides future increments and does not claim that past work followed formal Scrum",
   "product_goal": "A reproducible long-only portfolio policy with net compounded growth above SPY buy and hold",
@@ -129,6 +129,32 @@
             ]
           }
         ]
+      },
+      {
+        "id": "information_and_robustness",
+        "title": "Information and robustness diagnostics",
+        "question": "What information and execution assumptions limit the retained reference?",
+        "comparison_parent": "reference_bot",
+        "children": [
+          {
+            "id": "signal_diagnostic",
+            "title": "Five-session signal diagnostic",
+            "question": "Do existing market indicators improve a fixed forecast and net allocation over constants?",
+            "method_ids": [
+              "five_session_signal_diagnostic"
+            ],
+            "outcome": "No under the fixed linear diagnostic; forecast error and aggregate net growth fail the registered criteria; not proof that all nonlinear signals fail"
+          },
+          {
+            "id": "cost_robustness",
+            "title": "Frozen-reference cost and delay stress",
+            "question": "Does the historical reference advantage survive more expensive or later execution?",
+            "method_ids": [
+              "reference_cost_robustness"
+            ],
+            "outcome": "All original controls reproduced; aggregate excess disappears at 20 proportional basis points with the quadratic term unchanged; no policy change"
+          }
+        ]
       }
     ]
   },
@@ -175,12 +201,16 @@
     {
       "id": "DIAG-01",
       "priority": 1,
-      "state": "backlog",
+      "state": "done",
       "epic": "Information and decision quality",
       "question": "Do the current indicators contain an economically usable signal at the five-session horizon?",
       "planned_increment": "One predeclared simple predictive diagnostic with chronological validation, label-boundary controls, constant/passive comparators and costs",
       "completion_evidence": "A reproducible assessment whether or not a useful signal is found",
-      "new_experiment_started": false
+      "new_experiment_started": true,
+      "protocol": "experiments/signal_diagnostic.json",
+      "results": "results/signal_diagnostic",
+      "decision": "No useful signal under the registered fixed linear diagnostic; no promotion",
+      "next_question": "Test one predeclared additional feature family only after review; no automatic algorithm or compute increase"
     },
     {
       "id": "DATA-01",
@@ -207,12 +237,23 @@
       "epic": "Independent evaluation",
       "question": "How will a frozen candidate be assessed on genuinely unobserved later evidence?",
       "readiness_condition": "A candidate, fixed evaluation protocol and unobserved evidence are available; existing 2026 evidence stays observed",
-      "new_experiment_started": false
+      "new_experiment_started": false,
+      "preparation": "Reservation protocol and guarded commands implemented; runtime reservation created without a candidate",
+      "protocol": "experiments/future_validation.json",
+      "candidate_frozen": false
     }
   ],
   "method_catalog": "experiments/catalog.json",
   "methodological_references": [
     "https://agilemanifesto.org/principles.html",
     "https://scrumguides.org/scrum-guide.html"
-  ]
+  ],
+  "audit_follow_through": {
+    "artifact_registry": "experiments/artifact_registry.json",
+    "verify_command": "make verify-results",
+    "snapshot_command": "make snapshot",
+    "future_validation_command": "make reserve-validation",
+    "legacy_training_provenance": "Per-fit identities for new studies; complete legacy archives are displayed read-only without invented provenance",
+    "frozen_policy_changed": false
+  }
 }

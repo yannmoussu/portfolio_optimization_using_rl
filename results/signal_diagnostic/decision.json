@@ -1,0 +1,13 @@
+{
+  "candidate": "signal_diagnostic_v1",
+  "useful_signal_under_registered_diagnostic": false,
+  "gates": {
+    "forecast_beats_training_mean": false,
+    "positive_aggregate_excess_vs_spy": false,
+    "at_least_three_winning_windows": false,
+    "improves_reference_bot": false
+  },
+  "independent_outperformance_established": false,
+  "policy_activated": false,
+  "interpretation": "Limits this fixed linear diagnostic, not all nonlinear or RL methods"
+}

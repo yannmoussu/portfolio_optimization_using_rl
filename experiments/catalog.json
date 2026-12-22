@@ -335,15 +335,61 @@
       ],
       "implementation_revision": "3bbd9e7",
       "checkpoint_tag": "archive/experiment/multiasset-counterfactual"
+    },
+    {
+      "id": "five_session_signal_diagnostic",
+      "variants": [
+        "fixed_ridge",
+        "training_mean_forecast",
+        "cost_aware_allocation"
+      ],
+      "implementations": [
+        "portfolio_rl.signal_research:run"
+      ],
+      "protocols": [
+        "experiments/signal_diagnostic.json"
+      ],
+      "commands": [
+        "make signal-diagnostic"
+      ],
+      "results": [
+        "results/signal_diagnostic/summary.csv",
+        "results/signal_diagnostic/forecast_metrics.csv",
+        "results/signal_diagnostic/decision.json"
+      ],
+      "interpretation": "Deterministic information diagnostic; no policy activation"
+    },
+    {
+      "id": "reference_cost_robustness",
+      "variants": [
+        "fixed_proportional_cost_grid",
+        "one_session_order_delay"
+      ],
+      "implementations": [
+        "portfolio_rl.cost_robustness:run"
+      ],
+      "protocols": [
+        "experiments/reference_cost_stress.json"
+      ],
+      "commands": [
+        "make cost-stress"
+      ],
+      "results": [
+        "results/reference_cost_stress/summary.csv",
+        "results/reference_cost_stress/decision.json"
+      ],
+      "interpretation": "Frozen-reference stress, not new training or strategy selection"
     }
   ],
   "verification": {
-    "unit_tests_passed_with_deep_dependency": 125,
+    "unit_tests_passed_with_deep_dependency": 222,
     "implementation_and_result_files_preserved": true,
     "passive_accounting_references_verified": 4,
     "transitions_per_passive_reference": 1001,
     "new_training_performed": true,
-    "historical_final_evaluation_reopened": false
+    "historical_final_evaluation_reopened": false,
+    "frozen_registry_artifacts_verified": 393,
+    "frozen_economic_paths_verified": 120
   },
   "default_branch": "main",
   "workflow": {
@@ -420,6 +466,6 @@
     ],
     "migration_changes_strategy": false
   },
-  "last_experiment_date": "2026-12-11",
+  "last_experiment_date": "2026-12-22",
   "research_map": "experiments/research_map.json"
 }

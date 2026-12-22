@@ -1,0 +1,62 @@
+{
+  "identity": {
+    "protocol_sha256": "757e06a3b410fc82c7db9bf9f589e48ead0b224a91e2173627249eab5794dff7",
+    "sources": {
+      "signal_research.py": "ff5a00096356c3056a69ab2a802f18ec146279630785d23774bd438ad141a178",
+      "environment.py": "0d1e5d9dbe392f544ba350de7b60e97aa2ed8d6bbcbdf52b3ce5ef2b59b6963a",
+      "multiasset.py": "51d6d80a406ada2040a9cb47fcd609e3721a247b4aa7a6a81d370f86eae63e06",
+      "data.py": "4be17f4ef58f55bdfddeb3a46c06b3ca5abb5c9ed99cbc3f34bfa69f26a23dda",
+      "multiasset_research.py": "498e6a0cc8fdf9461fae65e81ddb661338e5f986d135b53711b522e09bc53db0",
+      "future_validation.py": "b92ab0d7a81cddd92d8a106480245c570a60a48a827af6a197fc7441d72b2ec1"
+    },
+    "inputs": {
+      "SPY": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+      "QQQ": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+      "TLT": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c"
+    },
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "dependency_lock_sha256": "ce932a69a05bff8c2c71f15da487ba534c4240caeda85078d3c30ea261ca20f5",
+    "reference_bot_summary_sha256": "04256ed8e4e45006bf8c49a10b6ba075e993bec820fc503831bd3376da8da3a2"
+  },
+  "artifacts": {
+    "decision.json": "d2b6b9eadc35fe3d5efe00430bdfefb18e1f29bd75a0ec7c9f817c5e750efa6c",
+    "forecast_metrics.csv": "bedb735fb68818cb1906cc1722646906c3831e8654b32199e5b02ec8998479e7",
+    "metrics.csv": "6912731011f101d6ffb2e65f3d39c1828d646a6230e9371a2e5e9556f75c91da",
+    "model_2012_2015.npz": "347f842060f64f3d27d62ae9c905e1960663d7715adb1933034adca3d105c6ec",
+    "model_2016_2018.npz": "0a242704ea0421d4fdc487464638f455fd82926a7e467aa81a473c00c69e2196",
+    "model_2019_2021.npz": "22b274e1abe4f5e7c8b99727e37c2cdd866ad6963b9a9620b26e88beb6cfdb85",
+    "model_2022_2025.npz": "0ebdedf78f0f2880bc5c970c3bc507853df47c780aba45482f89e8fe34c695dc",
+    "paths/2012_2015_QQQ_buy_hold.csv": "4538b7943249d43d99591a7bc33755a1d8f627dc18b11192926fb417d17fdc9d",
+    "paths/2012_2015_SPY_buy_hold.csv": "cc8b1dcca57fc244f61658d4b7da0e7a56f1bea596a4cf9c2f296c656921d88a",
+    "paths/2012_2015_TLT_buy_hold.csv": "59c022c26a63886d96adf1014a51bd9bd66a5786d7db4362ab4d9fba3f160628",
+    "paths/2012_2015_cash.csv": "a5d3fb8096a06d9a553770b74f029ff1d0c433d60120ced42d92c5a7aad6d174",
+    "paths/2012_2015_constant_training_mean.csv": "3c58ffaeb0dfd58b32f420075d3716c2865bda59fe1242e1f845223b6b22e6d5",
+    "paths/2012_2015_equal_weight_monthly.csv": "e23eda6c989484e28744ed42e2409a71e20dee7c4587fd3890bd990153f00110",
+    "paths/2012_2015_ridge.csv": "d8e6d8e6ab7538760f76c2a9b27f3b2c316a0898c94952690d093fd501c7f87a",
+    "paths/2016_2018_QQQ_buy_hold.csv": "99d929921b8a508af09233e663cbd3c035eb1b6c1d84c4bf94159580c0e21ab1",
+    "paths/2016_2018_SPY_buy_hold.csv": "4fcdcf1050bf8345750c9eab56bc380fe7c0aa1503cfc975109a4961f71205a3",
+    "paths/2016_2018_TLT_buy_hold.csv": "c7e85a733a2a562b10206edfd289823399263ce7eecb039cd85b659a2a508f46",
+    "paths/2016_2018_cash.csv": "a3f2b5d7f6a643e31f0e0efcd771a4e5237afa8e53ee648c6b317f9e3e5b66c9",
+    "paths/2016_2018_constant_training_mean.csv": "e8904ff24dee8e307463aa4c09a863844e59bbe1505563b172a0f0a66ad4fa6b",
+    "paths/2016_2018_equal_weight_monthly.csv": "dcef5b2336775fc527628e1b9298ae47c8386c0846bb458dee88089746a01326",
+    "paths/2016_2018_ridge.csv": "2364772af16278fe1128922b3ffe6874e0dd0bf47cc328b9cad1f2ac981ece39",
+    "paths/2019_2021_QQQ_buy_hold.csv": "4cd165f672d1792a1d2286bfde5894d7c8035e1893d5820dfb00604ea5de0eb9",
+    "paths/2019_2021_SPY_buy_hold.csv": "14881134bb445f5cb2a2a51bb7c13a1d757db7f4e60cbd9ebaa04daeaddd59bb",
+    "paths/2019_2021_TLT_buy_hold.csv": "50e38ae6e7c499c6633953fb467a8fc7b1823f9dfe0b0cb6e3565e72609a1d07",
+    "paths/2019_2021_cash.csv": "734b993168a1db8507521fada90adde9a9cbcfdd0932debf55ee8df8380fbadb",
+    "paths/2019_2021_constant_training_mean.csv": "cf46c6f82770b162faae59618e0eb7d9131d3817f458ed55ff35ba26519c305d",
+    "paths/2019_2021_equal_weight_monthly.csv": "179acae41830e93a8b92aa1799b74d864ef230fa87a089dd5cc08b0e3d316e20",
+    "paths/2019_2021_ridge.csv": "d964cbfcd01554b3b4223d23a02c6743c72956b36641f079e16640df562ab165",
+    "paths/2022_2025_QQQ_buy_hold.csv": "fa4300b81390264ec9bc7a943bbbbef890fbcf9be760b338c8845509bbbacd5e",
+    "paths/2022_2025_SPY_buy_hold.csv": "1f0646119e9cc51cf390837228760db2cd68478f67d1e0ebc6e5415714e03246",
+    "paths/2022_2025_TLT_buy_hold.csv": "b5754381602bd1badb593b6835dd7b1ce39fa6aa933bcc28187d303d4e016c51",
+    "paths/2022_2025_cash.csv": "e468018dac1f02aa7dad2d56d0804788cada7bae9f45530073a7d354d5e6b907",
+    "paths/2022_2025_constant_training_mean.csv": "cf34732a9bd1536d0cf9ee590b55cf1960a65c96ec7859a48f067faf08447b4c",
+    "paths/2022_2025_equal_weight_monthly.csv": "e38da7f49a9f7d9bedd9a2f6d2edbe7ef96cef352a9afd0cf55a84d9249a5b35",
+    "paths/2022_2025_ridge.csv": "6bbdd68474c7f3498fb0eb9eb5ef0cc345637dc75d6e5a23dc665b20de7a18f5",
+    "summary.csv": "3c96a0ee2658fed50abb9faed901c8164bdeaaf9a8ec7ef2566f73e86001c064",
+    "training_bounds.json": "22284018241a90cbe6e38edd39042e999af6ceb530f8e68a848be20d03e1a50d"
+  }
+}

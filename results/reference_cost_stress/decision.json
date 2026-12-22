@@ -1,0 +1,15 @@
+{
+  "study": "reference_bot_cost_stress_v1",
+  "training_performed": false,
+  "training_updates": 0,
+  "controls_verified": 16,
+  "metrics_recorded": 192,
+  "eligible_for_promotion": false,
+  "policy_activated": false,
+  "independent_outperformance_established": false,
+  "checkpoint_selection_performed": false,
+  "passive_extra_delay_sessions": 0,
+  "terminal_pending_orders": "Cancel orders whose execution falls outside the frozen window",
+  "valuation_convention": "close_to_close_terminal_open",
+  "interpretation": "Observed development sensitivity only; no promotion or independent outperformance claim"
+}

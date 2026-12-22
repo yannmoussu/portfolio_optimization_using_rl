@@ -1,0 +1,46 @@
+{
+  "purpose": "Interpretation overlay; no modification of frozen metric files",
+  "studies": [
+    {
+      "directory": "results/passive_baseline",
+      "valuation": "open_to_open",
+      "risk_comparability": "Do not mix Sharpe/drawdown with close-marked journals"
+    },
+    {
+      "directory": "results/multiasset_dqn",
+      "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/multiasset_five_session",
+      "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/multiasset_majority_vote",
+      "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/multiasset_interval_training",
+      "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/multiasset_reward_scaling",
+      "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/multiasset_long_training",
+      "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/multiasset_counterfactual",
+      "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/signal_diagnostic",
+      "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/reference_cost_stress",
+      "valuation": "close_to_close_terminal_open"
+    }
+  ]
+}

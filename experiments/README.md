@@ -67,3 +67,18 @@ The multi-asset promotion screen requires positive aggregate excess against SPY,
 All historical evaluation windows used so far have been inspected. In particular, 2022–2025 was already observed during v1. Later reuse is development evidence, not a fresh holdout. Three training seeds are not independent samples of future markets.
 
 The locally maintained report contains the detailed numerical history and failure analysis. No learned strategy is presented as having demonstrated robust independent outperformance of the passive references.
+
+
+## Audit remediation and diagnostic workflows
+
+`make verify-results` checks the frozen artifact registry before historical multi-asset Make targets display their decisions. Add `python -m portfolio_rl.integrity verify --inputs --economic` for price-level accounting checks. The archived runner sources remain frozen for reproducibility; their original mandatory gates are enforced by the supported Make workflow. New promotion options are handled explicitly by `portfolio_rl.promotion`, without rewriting past decisions.
+
+New inventory outputs default to `tmp/inventory-run` and refuse occupied destinations. New SPY validation records per-fit identities, models and metrics; its aggregation revision is separate. Complete old archives can be displayed read-only, while incomplete or unprovenanced archives cannot resume training or finalize. Use a new protocol and output directory for a new study.
+
+The snapshot and restoration procedure is documented in [the data workflow](../data/passive_baseline.md). New download commands refuse existing data and guard the reserved future period. Raw snapshots stay local and outside Git.
+
+The predeclared `experiments/signal_diagnostic.json` is executed with `make signal-diagnostic`. Its fixed Ridge diagnostic fails all registered criteria and does not replace the research reference. `make cost-stress` displays the registered frozen-reference fee/delay study once completed. These are development diagnostics, with all windows retained and no checkpoint selection.
+
+`experiments/future_validation.json` reserves the 2027 evaluation period with a pre-period freeze deadline and release no earlier than 2028-01-01. Run `make reserve-validation` once, then use `python -m portfolio_rl.future_validation --help` for explicit candidate freezing and release. A reservation without a frozen candidate is not an independent evaluation. Missing the deadline requires a new future protocol, and any external inspection must invalidate the independent designation.
+
+Risk metrics use the conventions recorded in `experiments/metric_conventions.json`. Compare risk statistics only across matching valuation schedules; common terminal returns can agree while drawdowns differ between open and close marks.
