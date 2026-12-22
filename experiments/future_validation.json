@@ -1,0 +1,44 @@
+{
+  "name": "future_validation_reservation_v1",
+  "registered_on": "2026-12-22",
+  "objective": "Net compounded return above SPY buy and hold without leverage or short selling",
+  "universe": [
+    "SPY",
+    "QQQ",
+    "TLT",
+    "cash"
+  ],
+  "cash_yield": 0,
+  "observed_evidence": "All previously used development windows and original SPY 2026 evaluation are observed; no resplitting creates independent evidence",
+  "evaluation_start": "2027-01-04",
+  "evaluation_end": "2027-12-31",
+  "freeze_deadline_utc": "2026-12-31T23:59:59+00:00",
+  "release_not_before_utc": "2028-01-01T00:00:00+00:00",
+  "candidate_status": "No candidate frozen; reservation does not declare a selected policy",
+  "freeze_requires": [
+    "Checkpoint hash",
+    "All inference source hashes",
+    "Dependency lock hash",
+    "Full policy and execution configuration",
+    "Protocol hash",
+    "UTC registration time before freeze deadline"
+  ],
+  "acceptance": {
+    "primary": "Positive final net log wealth ratio against SPY over the reserved period",
+    "secondary": [
+      "QQQ attribution comparator",
+      "Drawdown and turnover",
+      "Costs and execution stress"
+    ],
+    "independent_evidence": "Only if reservation, freeze and noninspection obligations were actually respected; tooling alone cannot prove no external access"
+  },
+  "allowed_access": "No reserved-period prices or intermediate economic metrics through project commands before release; external inspection invalidates independent status and must be recorded",
+  "late_candidate": "Do not reuse this reservation after missing freeze deadline; register a new later period before inspecting its prices",
+  "costs": {
+    "proportional": 0.0005,
+    "quadratic": 0.0001
+  },
+  "initial_capital": 10000,
+  "checkpoints_or_policy_changed_after_freeze": "Invalidates the registered evaluation; never silently replace the candidate",
+  "registry": "tmp/future_validation/registration.json"
+}

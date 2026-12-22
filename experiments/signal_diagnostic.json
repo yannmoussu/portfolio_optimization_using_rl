@@ -1,0 +1,104 @@
+{
+  "name": "signal_diagnostic_v1",
+  "registered_on": "2026-12-22",
+  "backlog_id": "DIAG-01",
+  "purpose": "One fixed diagnostic of actionable five-session information; not an RL policy promotion",
+  "evaluation_status": "All windows have already been inspected in earlier project research; none is an untouched final test",
+  "assets": {
+    "SPY": "data/spy_extended.csv",
+    "QQQ": "data/qqq_extended.csv",
+    "TLT": "data/tlt_adjusted.csv"
+  },
+  "input_sha256": {
+    "SPY": "9884aa37fdaf6f796a9fd1dcbaa82e05e478918d75a34dafb76a2ef9a13198cc",
+    "QQQ": "9629b20d969aad329e28638d74e77b55c9836b58e762d01a64f475a6dc3f99fe",
+    "TLT": "8f33ecb0af278bf2d68c408331c2e43813bea947017e517508e986ef68af829c"
+  },
+  "data_end": "2025-12-31",
+  "windows": [
+    {
+      "name": "2012_2015",
+      "train_end": "2011-12-31",
+      "start": "2012-01-01",
+      "end": "2015-12-31"
+    },
+    {
+      "name": "2016_2018",
+      "train_end": "2015-12-31",
+      "start": "2016-01-01",
+      "end": "2018-12-31"
+    },
+    {
+      "name": "2019_2021",
+      "train_end": "2018-12-31",
+      "start": "2019-01-01",
+      "end": "2021-12-31"
+    },
+    {
+      "name": "2022_2025",
+      "train_end": "2021-12-31",
+      "start": "2022-01-01",
+      "end": "2025-12-31"
+    }
+  ],
+  "lookback": 20,
+  "initial_capital": 10000,
+  "costs": {
+    "proportional": 0.0005,
+    "quadratic": 0.0001
+  },
+  "model": {
+    "kind": "multioutput_ridge",
+    "alpha": 1.0,
+    "intercept": true,
+    "fit_once_per_window": true,
+    "features": "Original 15 market features; exclude portfolio weights",
+    "normalization": "Training label-eligible signal rows only; population std floor 1e-6; clip to [-10,10]"
+  },
+  "labels": {
+    "horizon_sessions": 5,
+    "entry": "open at signal_index + 1",
+    "exit": "open at signal_index + 6",
+    "target": "Each pure asset or cash log growth minus SPY log growth over the same openings",
+    "train_boundary": "Exit date must be no later than train_end",
+    "forecast_scoring": "Only evaluation signals every five sessions with complete five-session label inside the evaluation window"
+  },
+  "policy": {
+    "actions": [
+      "SPY",
+      "QQQ",
+      "TLT",
+      "cash"
+    ],
+    "decision_interval": 5,
+    "rule": "Maximize predicted relative log growth plus log(1 - estimated cost fraction) using signal-close weights and the shared friction solver; stable action order resolves ties",
+    "intermediate_action": "hold units",
+    "cost_estimate": "Signal-close estimate only; actual accounting at the next opening",
+    "terminal": "Same final opening as the original multiasset reference; last economic block may be shorter than five sessions"
+  },
+  "comparators": [
+    "training_mean_forecast",
+    "zero_relative_forecast",
+    "constant_training_mean_allocation",
+    "SPY_buy_hold",
+    "QQQ_buy_hold",
+    "TLT_buy_hold",
+    "cash",
+    "equal_weight_monthly",
+    "multiasset_five_session"
+  ],
+  "interpretation": {
+    "useful_signal_requires": [
+      "Lower pooled mean squared forecast error than training-mean forecast",
+      "Positive aggregate relative growth vs SPY",
+      "At least three winning windows vs SPY",
+      "Higher aggregate net log growth than the reference bot"
+    ],
+    "qqq_role": "Attribution and robustness comparator, not a retroactive change to any historical promotion screen",
+    "negative_result": "Limits this fixed linear diagnostic, not all nonlinear or RL methods",
+    "independent_outperformance_established": false,
+    "activate_policy": false
+  },
+  "stopping_rule": "Fit one deterministic model per window once; no hyperparameter search, model choice, extra feature or window selection after outcomes",
+  "output": "results/signal_diagnostic"
+}

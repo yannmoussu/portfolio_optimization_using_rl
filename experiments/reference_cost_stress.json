@@ -1,0 +1,54 @@
+{
+  "name": "reference_bot_cost_stress_v1",
+  "registered_on": "2026-12-22",
+  "purpose": "Robustness diagnostic of a frozen reference, not a policy search",
+  "baseline_protocol": "experiments/multiasset_five_session.json",
+  "baseline_results": "results/multiasset_five_session",
+  "cost_bps": [
+    0,
+    5,
+    10,
+    20
+  ],
+  "quadratic": 0.0001,
+  "decision_delays": [
+    0,
+    1
+  ],
+  "windows": [
+    {
+      "name": "2012_2015",
+      "train_end": "2011-12-31",
+      "start": "2012-01-01",
+      "end": "2015-12-31"
+    },
+    {
+      "name": "2016_2018",
+      "train_end": "2015-12-31",
+      "start": "2016-01-01",
+      "end": "2018-12-31"
+    },
+    {
+      "name": "2019_2021",
+      "train_end": "2018-12-31",
+      "start": "2019-01-01",
+      "end": "2021-12-31"
+    },
+    {
+      "name": "2022_2025",
+      "train_end": "2021-12-31",
+      "start": "2022-01-01",
+      "end": "2025-12-31"
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rule": "Recompute every seed and mean-Q ensemble path with the same frozen daily checkpoints and five-session decision schedule; delayed orders execute one signal later; no tuning, training, selection or combination",
+  "controls": "At 5 bps and zero delay, reproduce all 16 original paths before stress",
+  "qqq_comparator": true,
+  "interpretation": "Observed development sensitivity only; no promotion or independent outperformance claim",
+  "output": "results/reference_cost_stress"
+}
