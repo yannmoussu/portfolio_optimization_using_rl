@@ -26,7 +26,7 @@ download:
 	uv run --no-editable portfolio-rl download
 
 run:
-	uv run --no-editable portfolio-rl run
+	uv run --no-editable portfolio-rl run --output tmp/inventory-run
 
 passive:
 	uv run --no-editable portfolio-rl passive --asset SPY=data/spy_extended.csv --asset QQQ=data/qqq_extended.csv --asset TLT=data/tlt_adjusted.csv
@@ -34,25 +34,25 @@ passive:
 environment-check:
 	uv run --no-editable python scripts/check_multiasset_environment.py
 
-multiasset-dqn:
+multiasset-dqn: verify-results
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_research
 
-multiasset-five-session:
+multiasset-five-session: verify-results
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_cadence
 
-multiasset-majority-vote:
+multiasset-majority-vote: verify-results
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_voting
 
-multiasset-interval-training:
+multiasset-interval-training: verify-results
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_interval_research
 
-multiasset-reward-scaling:
+multiasset-reward-scaling: verify-results
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_reward_research
 
-multiasset-long-training:
+multiasset-long-training: verify-results
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_long_research
 
-multiasset-counterfactual:
+multiasset-counterfactual: verify-results
 	uv run --extra deep --no-editable python -m portfolio_rl.multiasset_counterfactual_research
 
 smoke:
@@ -62,3 +62,20 @@ report:
 	@test -f report/report.tex || { echo "The report source remains local until project finalization."; exit 1; }
 	uv run --no-editable python -m portfolio_rl.reporting
 	cd report && latexmk -pdf -interaction=nonstopmode -halt-on-error report.tex
+
+.PHONY: verify-results snapshot reserve-validation signal-diagnostic cost-stress
+
+verify-results:
+	uv run --no-editable python -m portfolio_rl.integrity verify --inputs
+
+snapshot:
+	uv run --no-editable python -m portfolio_rl.snapshots create --archive tmp/snapshots/market-data.tar.gz
+
+reserve-validation:
+	uv run --no-editable python -m portfolio_rl.future_validation reserve
+
+signal-diagnostic: verify-results
+	uv run --extra deep --no-editable python -m portfolio_rl.signal_research
+
+cost-stress: verify-results
+	uv run --extra deep --no-editable python -m portfolio_rl.cost_robustness

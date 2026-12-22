@@ -10,6 +10,9 @@ def assess_promotion(aggregate, seed_excess, references, screen, expected_seeds)
             "beats_each_passive_reference_in_aggregate",
         )
     }
+    flags["beats_each_passive_reference_in_aggregate"] = (
+        "require_ensemble_beats_each_passive_reference_in_aggregate"
+    )
     for field in flags.values():
         if type(screen.get(field)) is not bool:
             raise ValueError(f"{field} must be an explicit boolean")

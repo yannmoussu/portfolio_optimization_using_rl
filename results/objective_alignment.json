@@ -1,0 +1,20 @@
+{
+  "gamma": 0.99,
+  "policy_A_rewards": [
+    0.1,
+    -0.1005
+  ],
+  "policy_B_rewards": [
+    0,
+    0
+  ],
+  "undiscounted_A": -0.0005000000000000004,
+  "discounted_A": 0.0005050000000000054,
+  "undiscounted_B": 0,
+  "discounted_B": 0,
+  "ranking_reversal": true,
+  "benchmark_subtraction": "The exogenous benchmark is action-independent and does not itself change policy ordering under the same fixed discount",
+  "interpretation": "Discounting and episodic cash resets define an approximation to terminal growth; this example demonstrates non-equivalence, not that gamma=1 improves market returns",
+  "market_training_performed": false,
+  "gamma_changed": false
+}
