@@ -1,9 +1,9 @@
 import argparse
 from pathlib import Path
 
-from portfolio_rl.data import download_prices
 from portfolio_rl.experiments import run_experiments
 from portfolio_rl.multiasset import PortfolioCosts, run_passive_comparison
+from portfolio_rl.snapshots import safe_download as download_prices
 
 
 def positive_integer(value):
@@ -43,12 +43,15 @@ def main(argv=None):
         )
         command.add_argument("--steps", type=positive_integer, default=350000)
         command.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
-        command.add_argument("--output", type=Path, default=Path("results"))
+        command.add_argument("--output", type=Path, default=Path("tmp/inventory-run"))
         if name == "run":
             command.add_argument("--data", type=Path, default=Path("data/spy_adjusted.csv"))
     args = parser.parse_args(argv)
     if args.command == "download":
-        prices = download_prices(args.output, args.ticker, args.start, args.end)
+        try:
+            prices = download_prices(args.output, args.ticker, args.start, args.end)
+        except (ValueError, FileExistsError) as error:
+            parser.error(str(error))
         print(f"Saved {len(prices)} adjusted observations to {args.output}")
         return
     if args.command == "passive":
@@ -81,7 +84,10 @@ def main(argv=None):
     data = args.data if args.command == "run" else None
     if data is not None and not data.exists():
         parser.error("Price data not found. Run portfolio-rl download first.")
-    run_experiments(args.output, data, args.steps, tuple(args.seeds))
+    try:
+        run_experiments(args.output, data, args.steps, tuple(args.seeds))
+    except ValueError as error:
+        parser.error(str(error))
     print(f"Saved results and provenance to {args.output}")
 
 

@@ -248,8 +248,10 @@ def historical_experiment(data_path, output, config, seeds):
     }, snapshots
 
 
-def run_experiments(output="results", data_path=None, steps=350000, seeds=(0, 1, 2)):
+def run_experiments(output="tmp/inventory-run", data_path=None, steps=350000, seeds=(0, 1, 2)):
     output = Path(output)
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise ValueError("Output is occupied; choose a new directory to preserve recorded results")
     output.mkdir(parents=True, exist_ok=True)
     config = TrainingConfig(steps=steps)
     settings = {

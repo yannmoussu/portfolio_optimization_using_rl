@@ -3,9 +3,12 @@ import math
 
 def assess_promotion(aggregate, seed_excess, references, screen, expected_seeds):
     flags = {
-        "positive_aggregate_excess_vs_spy": "require_positive_aggregate_excess_vs_spy",
-        "each_seed_positive_aggregate_excess_vs_spy": "require_each_seed_positive_aggregate_excess_vs_spy",
-        "beats_each_passive_reference_in_aggregate": "require_ensemble_beats_each_passive_reference_in_aggregate",
+        gate: "require_" + gate
+        for gate in (
+            "positive_aggregate_excess_vs_spy",
+            "each_seed_positive_aggregate_excess_vs_spy",
+            "beats_each_passive_reference_in_aggregate",
+        )
     }
     for field in flags.values():
         if type(screen.get(field)) is not bool:
