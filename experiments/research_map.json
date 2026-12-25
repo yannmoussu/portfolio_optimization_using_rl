@@ -161,7 +161,18 @@
             "method_ids": [
               "annual_trend_filter"
             ],
-            "outcome": "Beats SPY in all four historical windows and improves R0. Trails the unconditional leader, QQQ. The same trend with a cash fallback has lower growth and a smaller worst drawdown."
+            "outcome": "Beats SPY in all four historical windows and improves R0. Trails the unconditional leader, QQQ. The same trend with a cash fallback has lower growth and a smaller worst drawdown.",
+            "children": [
+              {
+                "id": "mean_allocations",
+                "title": "Average target weights inside the annual filter",
+                "question": "Does averaging the three portfolio proposals improve on the mean-Q fallback?",
+                "method_ids": [
+                  "annual_trend_mean_allocations"
+                ],
+                "outcome": "Leads the registered ensembles at baseline costs and passes the passive screen. The excess over QQQ is small and sensitive to the last window and trading costs."
+              }
+            ]
           }
         ]
       }
@@ -237,12 +248,16 @@
     {
       "id": "MODEL-01",
       "priority": 3,
-      "state": "backlog",
+      "state": "done",
       "epic": "Learning and aggregation",
       "question": "When the trend is nonpositive, can averaging proposed portfolio weights improve on the mean-Q decision?",
       "readiness_condition": "Predeclare one aggregation rule for the same three networks, treatment of hold orders and costs, and matched passive and cash controls. No selection of a winning seed.",
-      "new_experiment_started": false,
-      "motivation": "Two individual seeds beat the training leader on this observed history. The mean-Q policy trails it. Candidate selection and statistical independence remain separate."
+      "new_experiment_started": true,
+      "motivation": "Two individual seeds beat the training leader on this observed history. The mean-Q policy trails it. Candidate selection and statistical independence remain separate.",
+      "protocol": "experiments/mean_allocations.json",
+      "results": "results/mean_allocations",
+      "decision": "Retain as the development candidate. Keep R0 as the historical comparator. No activation or freeze.",
+      "completion_evidence": "Twelve mean-Q control paths reproduced before testing. Twelve new paths across four windows and three costs with matched bootstrap intervals and individual votes."
     },
     {
       "id": "VALID-01",
@@ -252,7 +267,7 @@
       "question": "How will a frozen candidate be assessed on genuinely unobserved later evidence?",
       "readiness_condition": "A candidate, fixed evaluation protocol and unobserved evidence are available; existing 2026 evidence stays observed",
       "new_experiment_started": false,
-      "preparation": "Reservation protocol and guarded commands implemented; runtime reservation created without a candidate",
+      "preparation": "Reservation created without a frozen policy. Review the mean-allocation candidate and specify the three inference checkpoints and leader for prospective evaluation before the deadline.",
       "protocol": "experiments/future_validation.json",
       "candidate_frozen": false
     }

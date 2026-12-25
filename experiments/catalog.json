@@ -402,10 +402,32 @@
         "results/annual_trend/decision.json"
       ],
       "interpretation": "Improved historical SPY-relative growth over the reference bot. The unconditional training leader matches QQQ and remains ahead. No promotion."
+    },
+    {
+      "id": "annual_trend_mean_allocations",
+      "variants": [
+        "equal_average_of_three_greedy_target_weights"
+      ],
+      "implementations": [
+        "portfolio_rl.mean_allocations:run"
+      ],
+      "protocols": [
+        "experiments/mean_allocations.json"
+      ],
+      "commands": [
+        "make mean-allocations"
+      ],
+      "results": [
+        "results/mean_allocations/summary.csv",
+        "results/mean_allocations/paired_intervals.csv",
+        "results/mean_allocations/votes.csv",
+        "results/mean_allocations/decision.json"
+      ],
+      "interpretation": "Passes all historical development gates at five proportional basis points. The small lead over QQQ depends on 2022-2025 and disappears at twenty basis points."
     }
   ],
   "verification": {
-    "unit_tests_passed_with_deep_dependency": 241,
+    "unit_tests_passed_with_deep_dependency": 265,
     "implementation_and_result_files_preserved": true,
     "passive_accounting_references_verified": 4,
     "transitions_per_passive_reference": 1001,
@@ -486,9 +508,17 @@
       "results/multiasset_reward_scaling/decision.json",
       "results/multiasset_long_training/decision.json",
       "results/multiasset_counterfactual/decision.json",
-      "results/annual_trend/decision.json"
+      "results/annual_trend/decision.json",
+      "results/mean_allocations/decision.json"
     ],
-    "migration_changes_strategy": false
+    "migration_changes_strategy": false,
+    "development_candidate": {
+      "method": "annual_trend_mean_allocations",
+      "basis": "Highest net growth among predeclared ensembles and all development gates passed on observed windows. No individual seed selected.",
+      "decision": "results/mean_allocations/decision.json",
+      "policy_activated": false,
+      "independent_outperformance_established": false
+    }
   },
   "last_experiment_date": "2026-12-25",
   "research_map": "experiments/research_map.json"

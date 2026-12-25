@@ -45,6 +45,10 @@
     {
       "directory": "results/annual_trend",
       "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/mean_allocations",
+      "valuation": "close_to_close_terminal_open"
     }
   ]
 }
