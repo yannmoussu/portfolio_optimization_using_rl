@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-22",
+  "updated_on": "2026-12-25",
   "purpose": "Organize the implemented project by research questions, shared bases, evidence and decisions",
   "classification_status": "Retrospective grouping of completed evidence; the Agile workflow below guides future increments and does not claim that past work followed formal Scrum",
   "product_goal": "A reproducible long-only portfolio policy with net compounded growth above SPY buy and hold",
@@ -153,6 +153,15 @@
               "reference_cost_robustness"
             ],
             "outcome": "All original controls reproduced; aggregate excess disappears at 20 proportional basis points with the quadratic term unchanged; no policy change"
+          },
+          {
+            "id": "annual_trend",
+            "title": "Annual trend and conditional Double DQN decisions",
+            "question": "Does a single annual trend filter improve R0 and add value over the training leader?",
+            "method_ids": [
+              "annual_trend_filter"
+            ],
+            "outcome": "Beats SPY in all four historical windows and improves R0. Trails the unconditional leader, QQQ. The same trend with a cash fallback has lower growth and a smaller worst drawdown."
           }
         ]
       }
@@ -215,20 +224,25 @@
     {
       "id": "DATA-01",
       "priority": 2,
-      "state": "backlog",
+      "state": "done",
       "epic": "State representation",
       "question": "Would one justified additional feature family improve the information supplied to the policy?",
       "readiness_condition": "The diagnostic identifies a concrete information limitation; choose one family before its outcomes",
-      "new_experiment_started": false
+      "new_experiment_started": true,
+      "protocol": "experiments/annual_trend.json",
+      "results": "results/annual_trend",
+      "decision": "Annual trend improves historical growth over R0 with 98.01% mean QQQ exposure. The mandatory passive screen fails. No policy change.",
+      "completion_evidence": "One horizon, three seeds, four windows, two matched ablations, 144 paths, 16 verified reference controls and paired block resampling."
     },
     {
       "id": "MODEL-01",
       "priority": 3,
       "state": "backlog",
       "epic": "Learning and aggregation",
-      "question": "Which specific learning or aggregation limitation remains after the signal diagnostic?",
-      "readiness_condition": "A measured limitation and a single testable intervention are available",
-      "new_experiment_started": false
+      "question": "When the trend is nonpositive, can averaging proposed portfolio weights improve on the mean-Q decision?",
+      "readiness_condition": "Predeclare one aggregation rule for the same three networks, treatment of hold orders and costs, and matched passive and cash controls. No selection of a winning seed.",
+      "new_experiment_started": false,
+      "motivation": "Two individual seeds beat the training leader on this observed history. The mean-Q policy trails it. Candidate selection and statistical independence remain separate."
     },
     {
       "id": "VALID-01",

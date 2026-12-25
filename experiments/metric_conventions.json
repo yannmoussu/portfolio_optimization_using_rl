@@ -41,6 +41,10 @@
     {
       "directory": "results/reference_cost_stress",
       "valuation": "close_to_close_terminal_open"
+    },
+    {
+      "directory": "results/annual_trend",
+      "valuation": "close_to_close_terminal_open"
     }
   ]
 }

@@ -379,10 +379,33 @@
         "results/reference_cost_stress/decision.json"
       ],
       "interpretation": "Frozen-reference stress, not new training or strategy selection"
+    },
+    {
+      "id": "annual_trend_filter",
+      "variants": [
+        "training_leader_with_frozen_dqn_fallback",
+        "matched_cash_fallback",
+        "unconditional_training_leader"
+      ],
+      "implementations": [
+        "portfolio_rl.annual_trend:run"
+      ],
+      "protocols": [
+        "experiments/annual_trend.json"
+      ],
+      "commands": [
+        "make annual-trend"
+      ],
+      "results": [
+        "results/annual_trend/summary.csv",
+        "results/annual_trend/paired_intervals.csv",
+        "results/annual_trend/decision.json"
+      ],
+      "interpretation": "Improved historical SPY-relative growth over the reference bot. The unconditional training leader matches QQQ and remains ahead. No promotion."
     }
   ],
   "verification": {
-    "unit_tests_passed_with_deep_dependency": 222,
+    "unit_tests_passed_with_deep_dependency": 241,
     "implementation_and_result_files_preserved": true,
     "passive_accounting_references_verified": 4,
     "transitions_per_passive_reference": 1001,
@@ -462,10 +485,11 @@
       "results/multiasset_interval_training/decision.json",
       "results/multiasset_reward_scaling/decision.json",
       "results/multiasset_long_training/decision.json",
-      "results/multiasset_counterfactual/decision.json"
+      "results/multiasset_counterfactual/decision.json",
+      "results/annual_trend/decision.json"
     ],
     "migration_changes_strategy": false
   },
-  "last_experiment_date": "2026-12-22",
+  "last_experiment_date": "2026-12-25",
   "research_map": "experiments/research_map.json"
 }
