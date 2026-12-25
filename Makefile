@@ -79,3 +79,7 @@ signal-diagnostic: verify-results
 
 cost-stress: verify-results
 	uv run --extra deep --no-editable python -m portfolio_rl.cost_robustness
+
+.PHONY: annual-trend
+annual-trend: verify-results
+	uv run --extra deep --no-editable python -m portfolio_rl.annual_trend
