@@ -1,0 +1,42 @@
+{
+  "name": "annual_trend_mean_allocations_v1",
+  "registered_on": "2026-12-25",
+  "backlog_id": "MODEL-01",
+  "question": "Does equal averaging of proposed allocations improve the annual-trend mean-Q hybrid after net trading costs?",
+  "parent_revision": "f2132ffdc414260412999f9337bd08c5844a4bb4",
+  "parent_protocol_sha256": "b6d1ea3e25ff100ebe2c9ff09cd195dbcd4bf4c376f24a23a589b30abd46f60d",
+  "parent_manifest_sha256": "3edf9e766d1b36d4ae75c77679e8863788918e48126de34499c1df78b54c70d3",
+  "inherit": "Preserve all annual_trend.json windows, registered inputs through 2025, training leaders, decisions every five signals, strict positive 252-session trend, next-open execution, terminal opening mark, benchmark, zero cash yield, initial wealth and 12 frozen networks.",
+  "policy": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "aggregation": "At nonpositive trend only, each greedy network votes on the same current observation of the new account. Average their three proposed portfolio vectors with equal weights, including cash. Equal weight means thirds in the ETFs. A pure action puts all wealth in that choice.",
+    "hold": "Unanimous votes retain the original action, including true unit hold. In a split vote each hold is the normalized four-component portfolio observation at the signal close. The mixed target remains fixed overnight. Intermediate signals hold units.",
+    "execution": "One net rebalance at the next opening, with the original proportional and quadratic solver on net trades. Nonnegative amounts only. No borrowing or shorting."
+  },
+  "controls": "Verify all archived parent artifacts, recompute training leaders and reproduce all 12 window-by-cost mean-Q paths before any candidate evaluation. Reuse verified standalone seeds and passive controls at matching dates and fees.",
+  "primary_bps": 5,
+  "cost_bps": [
+    5,
+    10,
+    20
+  ],
+  "quadratic": 0.0001,
+  "comparisons": [
+    "mean_q",
+    "SPY_buy_hold",
+    "QQQ_buy_hold",
+    "reference_bot",
+    "leader_buy_hold",
+    "trend_cash"
+  ],
+  "score": "Sum log net wealth ratios across four independently reset windows, annualize with 252 / total marks. Record fees, turnover, worst within-window drawdown, portfolio weights, actions and votes.",
+  "uncertainty": "Use the parent paired circular bootstrap of realized log spreads with 63-session blocks, 5000 draws and seed 20261225 within windows. Descriptive only.",
+  "selection": "At 5 bps retain all parent development gates including aggregate superiority to each passive, the leader, cash fallback and R0. Also require strictly higher aggregate growth than the mean-Q hybrid, treating differences <= 1e-10 log units as ties. Report the SPY goal separately (positive excess and at least three winning windows). No automatic activation or validation freeze.",
+  "budget": "One aggregation rule. All seeds, four windows, three fee levels. No fitting, variant selection, retrospective adjustment, additional market observations or holdout access.",
+  "evidence_scope": "Observed development history. The seed results that motivated this hypothesis were already known.",
+  "output": "results/mean_allocations"
+}
