@@ -1,0 +1,52 @@
+{
+  "name": "annual_trend_filter_v1",
+  "registered_on": "2026-12-25",
+  "backlog_id": "DATA-01",
+  "parent_revision": "3614a4bf86a0897a28138a202b968d071870ad57",
+  "question": "Can a single slow trend indicator improve the frozen five-session Double DQN while adding value beyond simply holding the training leader?",
+  "evidence_scope": "Four previously studied windows ending in 2025. The training-mean comparator was already known to select QQQ in all four. This is exploratory development, with no independent evaluation or activation.",
+  "parents": {
+    "experiments/multiasset_five_session.json": "520cd572c2c14fde82b3dc76c67cd587645f1dbf5b54c6d91b2caabaab1054a0",
+    "experiments/reference_cost_stress.json": "344ee1b60218868b3b5855bd52e0bb5c64f7e164daa77b668c07cd012495a260",
+    "experiments/signal_diagnostic.json": "757e06a3b410fc82c7db9bf9f589e48ead0b224a91e2173627249eab5794dff7"
+  },
+  "inherit": "Use the frozen five-session protocol verbatim for market inputs, evaluation windows, dates, capital, candidates (three individual seeds and mean Q), passive controls, execution, constraints and promotion screen. Reproduce its 16 learned paths before the trial.",
+  "policy": {
+    "trend_sessions": 252,
+    "anchor": "Once per training window use the first constant-forecast decision from the signal diagnostic. Maximize training mean of five-session open-to-open relative log growth plus log retained fraction on entry from cash at baseline costs. Exits must end inside training. Ties follow SPY, QQQ, TLT, cash. Keep this leader fixed across all costs.",
+    "condition": "At the first close and every fifth signal close thereafter, target the leader if its adjusted close exceeds its close 252 sessions earlier. Otherwise query the frozen policy on this account's actual observation. A cash leader has zero trend.",
+    "execution": "Trade at the following open. Hold units between decisions. Reset each window. No borrowing, short sales or cash interest.",
+    "ablation": "Replace the neural fallback with cash under the identical condition. Also buy and hold the training leader unconditionally.",
+    "rationale": "252 sessions approximates one year. Zero is the cash return. The filter and fallback are our heuristic, not a replication or a learned regime estimate."
+  },
+  "cost_bps": [
+    5,
+    10,
+    20
+  ],
+  "primary_bps": 5,
+  "stress": "Keep the quadratic cost at 0.0001 and no extra delay. Stress levels are descriptive only. Revalue all strategies including R0 and passives under matching fees.",
+  "comparisons": [
+    "SPY_buy_hold",
+    "QQQ_buy_hold",
+    "reference_bot",
+    "leader_buy_hold",
+    "trend_cash"
+  ],
+  "score": "Sum log net wealth ratios over independently reset accounts and annualize the ratio with 252 / total marks. Record fees, turnover, weights, worst drawdown and fallback frequency.",
+  "uncertainty": {
+    "method": "Paired circular block bootstrap of realized daily log spreads within each window, keeping window lengths and matching indices across comparators. Descriptive 2.5% and 97.5% quantiles, conditional on fitted policies. No correction for repeated historical use.",
+    "block_sessions": 63,
+    "draws": 5000,
+    "seed": 20261225
+  },
+  "selection": "At 5 bps report product success (positive relative growth vs SPY and at least three winning windows) and improvement over R0 separately. Development promotion additionally requires every original mandatory screen, strictly beating the leader and trend-cash ablation. Treat differences below 1e-10 log units as ties. No automatic activation, freezing or change to historical decisions.",
+  "budget": "One filter, one horizon, no new optimization or checkpoint choice. Evaluate all seeds and all windows. Do not select a cost, a rule or a fallback after outcomes.",
+  "literature": [
+    "https://doi.org/10.1016/j.jfineco.2011.11.003",
+    "https://doi.org/10.1016/j.jfineco.2019.08.004",
+    "https://arxiv.org/abs/1911.10107",
+    "https://doi.org/10.1016/j.frl.2025.106866"
+  ],
+  "output": "results/annual_trend"
+}
