@@ -83,3 +83,7 @@ cost-stress: verify-results
 .PHONY: annual-trend
 annual-trend: verify-results
 	uv run --extra deep --no-editable python -m portfolio_rl.annual_trend
+
+.PHONY: mean-allocations
+mean-allocations: verify-results
+	uv run --extra deep --no-editable python -m portfolio_rl.mean_allocations
